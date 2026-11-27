@@ -109,6 +109,39 @@ const BANNERS = [
   ['07', '07-built-in.jpg', 760], ['08', '08-features.jpg', 1500], ['09', '09-inner-pages.jpg', 1060], ['10', '10-mobile.jpg', 720],
 ];
 
+// --sale: only the sale versions (themeforest/sale.js), next to the regular upload folder
+//   dist/themeforest-upload/sale-<slug>/occasion-preview-v<version>-<slug>.zip   "Theme Preview" during the sale
+//   dist/themeforest-upload/sale-<slug>/inline-preview-590x300.jpg               the sale 01_preview.jpg
+//   dist/themeforest-upload/sale-<slug>/00-<slug>.jpg                            banner for the top of the description (upload to IMG_HOST)
+//   dist/themeforest-upload/sale-<slug>/00-<slug>-banner.html                    just the banner block, to paste above the live description
+//   dist/themeforest-upload/sale-<slug>/02-item-description-<slug>.html          the whole description with that banner on top
+const IMG_HOST = 'https://iphoenixthemes.com/themes/occasion/themeforest/';
+if (process.argv.includes('--sale')) {
+  const SALE = require('../sale.js');
+  const saleDir = path.join(out, `sale-${SALE.slug}`);
+  fs.rmSync(saleDir, { recursive: true, force: true });
+  const saleStage = path.join(saleDir, '.preview');
+  fs.mkdirSync(saleStage, { recursive: true });
+  shot('inline-preview-sale.html', path.join(saleDir, 'inline-preview.png'), 590, 300);
+  toJpg(path.join(saleDir, 'inline-preview.png'), path.join(saleStage, '01_preview.jpg'));
+  for (const [from, to] of SCREENSHOTS) fs.copyFileSync(path.join(root, 'page-intro', 'images', from), path.join(saleStage, to));
+  zipDir(saleStage, path.join(saleDir, `occasion-preview-v${version}-${SALE.slug}.zip`));
+  fs.copyFileSync(path.join(saleStage, '01_preview.jpg'), path.join(saleDir, 'inline-preview-590x300.jpg'));
+  fs.rmSync(saleStage, { recursive: true, force: true });
+  const bannerPng = path.join(saleDir, `00-${SALE.slug}.png`);
+  shot('banners.html?b=sale', bannerPng, 1180, 400);
+  toJpg(bannerPng, path.join(saleDir, `00-${SALE.slug}.jpg`), 85);
+  const utm = `utm_source=themeforest&utm_medium=description&utm_campaign=${SALE.slug}-2026`;
+  const saleBanner = `<p><a href="https://iphoenixthemes.com/themes/occasion/?${utm}" target="_blank"><img src="${IMG_HOST}00-${SALE.slug}.jpg" alt="${SALE.name} sale: Occasion is ${SALE.off} off, ${SALE.price} instead of ${SALE.regular} until ${SALE.ends}"></a></p>\n`
+    + `<p><strong>${SALE.name}: Occasion is ${SALE.off} off, ${SALE.price} instead of ${SALE.regular}, until ${SALE.ends}.</strong> All 3 store designs and free future updates are included.</p>\n\n`;
+  const description = fs.readFileSync(path.join(here, '..', 'content', '02-item-description.html'), 'utf8');
+  fs.writeFileSync(path.join(saleDir, `00-${SALE.slug}-banner.html`), saleBanner);
+  fs.writeFileSync(path.join(saleDir, `02-item-description-${SALE.slug}.html`), saleBanner + description);
+  fs.rmSync(path.join(saleDir, 'inline-preview.png'), { force: true });
+  console.log(`✔ ${path.relative(root, saleDir)}: ${SALE.name} ${SALE.price} (was ${SALE.regular}) until ${SALE.ends}: preview zip, inline preview, description banner, description with the banner`);
+  process.exit(0);
+}
+
 fs.rmSync(out, { recursive: true, force: true });
 
 // 1. Main file (built by npm run release)

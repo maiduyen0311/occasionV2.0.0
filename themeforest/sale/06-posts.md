@@ -87,14 +87,16 @@ Disclosure: I'm the author of the theme (Occasion). Demos if you're curious: {LI
 
 ## Black Friday
 
+Bản đầy đủ (giá, ngày, link UTM, lịch đăng): [05-black-friday.md](05-black-friday.md).
+
 ThemeForest Comments:
 ```
-Black Friday: Occasion is 30% off until December 1. All 3 store designs and free future updates included.
+Black Friday: Occasion is 30% off, $33 instead of $48, until December 7. All 3 store designs and free future updates included.
 ```
 
 Fanpage:
 ```
-Black Friday 🖤 Occasion Shopify theme -30% until December 1.
+Black Friday 🖤 Occasion Shopify theme -30%: $33 instead of $48 until December 7.
 3 store designs, mega menus, daily deals, wishlist & compare built in — no app fees.
 {LINK}
 ```

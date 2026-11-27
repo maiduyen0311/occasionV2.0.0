@@ -197,6 +197,53 @@
   </div>
 </section>
 
+<!-- ?b=sale: banner for the top of the description while a sale runs (../sale.js; build.js --sale) -->
+<style>
+  #bsale { height: 400px; display: flex; align-items: center; gap: 60px; }
+  #bsale::after { content: ""; position: absolute; right: -150px; top: -160px; width: 620px; height: 620px; border-radius: 50%; border: 2px dashed rgba(251,148,85,.3); }
+  #bsale .sale-text { flex: 1 1 auto; position: relative; z-index: 1; }
+  #bsale h2 { font-size: 64px; }
+  #bsale h2 em { font-style: normal; color: #fb9455; }
+  #bsale .lead { margin-top: 14px; max-width: 600px; font-size: 22px; }
+  #bsale .sale-dates { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; padding: 10px 20px; border-radius: 999px;
+                       background: rgba(255,255,255,.08); color: #fff; font-size: 18px; font-weight: 500; }
+  #bsale .sale-dates i { width: 10px; height: 10px; border-radius: 50%; background: #96cc66; box-shadow: 0 0 0 5px rgba(150,204,102,.25); }
+  #bsale .sale-card { flex: 0 0 330px; position: relative; z-index: 1; padding: 38px 30px 28px; border-radius: 22px; text-align: center; color: #26231f;
+                      background: #fff; box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); }
+  #bsale .sale-card__off { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); padding: 8px 22px; border-radius: 999px;
+                           background: #fb9455; color: #fff; font-size: 18px; font-weight: 700; letter-spacing: .08em; white-space: nowrap; }
+  #bsale .sale-card__price { display: block; font-size: 104px; font-weight: 700; line-height: 1; letter-spacing: -4px; }
+  #bsale .sale-card__was { display: block; margin-top: 8px; color: #8a8178; font-size: 21px; }
+  #bsale .sale-card__note { display: block; margin-top: 18px; padding-top: 16px; border-top: 1px solid #eee6de; color: #8a8178; font-size: 15px; font-weight: 500; white-space: nowrap; }
+</style>
+<section class="b dark pad" id="bsale" data-b="sale">
+  <div class="sale-text">
+    <span class="k" data-sale="kicker">Sale</span>
+    <h2>Occasion is <em data-sale="off">off</em></h2>
+    <p class="lead">Three store designs in one Shopify 2.0 theme: a supermarket and two fashion stores, with mega menus, daily deals, wishlist and compare built in.</p>
+    <span class="sale-dates"><i></i><span data-sale="dates">Ends soon</span></span>
+  </div>
+  <div class="sale-card">
+    <span class="sale-card__off" data-sale="save">SAVE</span>
+    <b class="sale-card__price" data-sale="price">$</b>
+    <span class="sale-card__was">Regular price <s data-sale="regular">$</s></span>
+    <span class="sale-card__note">Regular license · 6 months support</span>
+  </div>
+</section>
+<script src="../sale.js"></script>
+<script>
+  (function (S) {
+    if (!S) return;
+    var set = function (k, v) { var el = document.querySelector('#bsale [data-sale="' + k + '"]'); if (el) el.textContent = v; };
+    set('kicker', S.name + ' sale');
+    set('off', S.off + ' off');
+    set('dates', 'Sale price until ' + S.ends);
+    set('save', 'SAVE ' + S.off);
+    set('price', S.price);
+    set('regular', S.regular);
+  })(window.OC_SALE);
+</script>
+
 <script>
   var b = new URLSearchParams(location.search).get('b');
   if (b) {

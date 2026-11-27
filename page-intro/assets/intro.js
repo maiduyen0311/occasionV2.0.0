@@ -10,10 +10,10 @@
   var META_PIXEL_ID = '';
   // Sale strip above the menu, shown only between start and end (dates in UTC, end excluded).
   var SALE = {
-    enabled: false,
-    start: '2026-11-22',
-    end: '2026-12-02',
-    text: '<b>Black Friday</b> Occasion is 30% off until December 1',
+    enabled: true,
+    start: '2026-11-27',
+    end: '2026-12-08',
+    text: '<b>Black Friday</b> Occasion is 30% off: $33 instead of $48 until December 7',
     cta: 'Get the deal'
   };
   // ------------------------------------------------------------------------------------------

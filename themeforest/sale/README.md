@@ -28,7 +28,7 @@ Tài liệu và công cụ cho các bước bán Occasion 2.0 sau khi item đã 
 | Dòng lợi ích cho khách mới ở hero | Xong trong code — cần upload |
 | Google Analytics 4 / Meta Pixel | GA4 đã gắn (G-7HCVQ4XPFZ, 30/10) — **cần upload intro.js**; Pixel **chờ ID** |
 | Link affiliate cho nút mua | Code sẵn, **chờ link** affiliate |
-| Dải sale Black Friday trên intro | Code sẵn, đang tắt — bật khi đã đặt giảm giá trên Envato |
+| Black Friday 27/11 → 7/12 ($33, giá gốc $48) | Banner, preview, description, dải sale intro đã dựng (`node themeforest/preview/build.js --sale`) — checklist ở 05-black-friday.md |
 | Giảm giá trên Envato (Manage Discount / đợt Black Friday) | Bạn làm trên ThemeForest |
 
 ## Việc từ kế hoạch 29/10 (docx)
