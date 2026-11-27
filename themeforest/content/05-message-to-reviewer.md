@@ -61,6 +61,22 @@ Theme zips, documentation and changelog are updated. Demo: {{demo URL of the cha
 Thank you.
 ```
 
+## Sale preview (Black Friday 2026: preview only, no file changes)
+
+Use when uploading `sale-black-friday/occasion-preview-v2.0.0-black-friday.zip` as Theme Preview (see `sale/05-black-friday.md`).
+
+```
+Hello,
+
+This update only changes the Theme Preview for our Black Friday sale. The theme files are not changed (still version 2.0.0).
+
+- 01_preview.jpg: Black Friday banner "30% off, $33 instead of $48, until Dec 7". The price on the banner matches the discount set on the item for the same dates.
+- The other preview screenshots are the same as before.
+
+We will upload the regular preview again when the sale ends on December 8.
+Thank you.
+```
+
 ## If a soft rejection comes back
 
 Reply point by point, quoting each remark, then what changed and where (file / page / screenshot).
