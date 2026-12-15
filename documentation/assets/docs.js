@@ -34,6 +34,7 @@
       ['store-setup.html#pages', 'Pages & page templates'],
       ['store-setup.html#blog-posts', 'Blog posts'],
       ['store-setup.html#discounts', 'Discounts for bundles'],
+      ['store-setup.html#rewards-discounts', 'Discounts for cart rewards'],
     ] },
     { group: 'Step 2 · Theme editor', items: [
       ['customize.html#editor-basics', 'Theme editor basics'],

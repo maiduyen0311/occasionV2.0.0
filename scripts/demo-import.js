@@ -387,7 +387,7 @@ if (step('menus')) {
 //    Matched by title, so re-running never creates duplicates.
 // ---------------------------------------------------------------------------
 if (step('discounts') && (content.discounts || []).length) {
-  const existing = gql('{ automaticDiscountNodes(first: 50) { nodes { id automaticDiscount { ... on DiscountAutomaticBasic { title } ... on DiscountAutomaticFreeShipping { title } } } } }')
+  const existing = gql('{ automaticDiscountNodes(first: 50) { nodes { id automaticDiscount { ... on DiscountAutomaticBasic { title } ... on DiscountAutomaticFreeShipping { title } ... on DiscountAutomaticBxgy { title } } } } }')
     .automaticDiscountNodes.nodes.map((n) => n.automaticDiscount && n.automaticDiscount.title);
   // Entries: { title, percent, minQuantity } (bundle) or, for the Cart rewards tiers,
   // { title, minSubtotal, freeShipping: true } | { title, minSubtotal, percent } |
@@ -400,16 +400,29 @@ if (step('discounts') && (content.discounts || []).length) {
       : { quantity: { greaterThanOrEqualToQuantity: String(d.minQuantity) } };
     let r;
     if (d.freeShipping) {
+      // a shipping discount may not combine with other shipping discounts
       r = gql('mutation($d: DiscountAutomaticFreeShippingInput!) { discountAutomaticFreeShippingCreate(freeShippingAutomaticDiscount: $d) { automaticDiscountNode { id } userErrors { field message } } }', {
-        d: { title: d.title, startsAt: new Date().toISOString(), minimumRequirement, destination: { all: true }, combinesWith },
+        d: { title: d.title, startsAt: new Date().toISOString(), minimumRequirement, destination: { all: true }, combinesWith: { ...combinesWith, shippingDiscounts: false } },
+      });
+    } else if (d.product) {
+      // Free gift: "Amount off products" checks its minimum against the gift line only,
+      // so it never fires — use Buy X get Y: spend minSubtotal on any other product,
+      // get 1 gift at percent off. ("Buy" cannot be "all products": list them.)
+      const found = gql('query($h: String!) { productByHandle(handle: $h) { id } }', { h: d.product }).productByHandle;
+      if (!found) { console.warn(`  ! discount ${d.title}: product ${d.product} not found`); continue; }
+      const buyIds = gql('{ products(first: 250) { nodes { id } } }').products.nodes.map((n) => n.id).filter((id) => id !== found.id);
+      r = gql('mutation($d: DiscountAutomaticBxgyInput!) { discountAutomaticBxgyCreate(automaticBxgyDiscount: $d) { automaticDiscountNode { id } userErrors { field message } } }', {
+        d: {
+          title: d.title,
+          startsAt: new Date().toISOString(),
+          customerBuys: { value: { amount: String(d.minSubtotal) }, items: { products: { productsToAdd: buyIds } } },
+          customerGets: { value: { discountOnQuantity: { quantity: '1', effect: { percentage: d.percent / 100 } } }, items: { products: { productsToAdd: [found.id] } } },
+          usesPerOrderLimit: '1',
+          combinesWith,
+        },
       });
     } else {
-      let items = { all: true };
-      if (d.product) {
-        const found = gql('query($h: String!) { productByHandle(handle: $h) { id } }', { h: d.product }).productByHandle;
-        if (!found) { console.warn(`  ! discount ${d.title}: product ${d.product} not found`); continue; }
-        items = { products: { productsToAdd: [found.id] } };
-      }
+      const items = { all: true };
       r = gql('mutation($d: DiscountAutomaticBasicInput!) { discountAutomaticBasicCreate(automaticBasicDiscount: $d) { automaticDiscountNode { id } userErrors { field message } } }', {
         d: {
           title: d.title,
