@@ -6,6 +6,18 @@ Public changelog for the item description (the `Changelog` block at the end of
 
 Format: newest first, version + date, one line per change, prefixed `NEW` / `IMPROVED` / `FIXED`.
 
+## Version 2.1.0 — December 2026
+
+```
+NEW      Frequently bought together: product of the page + up to 3 products (hand-picked per
+         product, Search & Discovery complementary, related or fallback products), option
+         selects, running total with savings, one "add selected to cart" button
+NEW      Delivery estimate: automatic delivery dates, "Order within 2h 15m and get it by …"
+         cutoff countdown, business days and holidays, holiday deadline message ("Order by …
+         to get it in time for Christmas") on the product page, quick view, mini cart and cart
+IMPROVED Product information: Estimated delivery can be automatic or your own text
+```
+
 ## Version 2.0.0 — October 2026 (complete rebuild)
 
 ```

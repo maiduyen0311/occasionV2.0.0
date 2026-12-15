@@ -658,6 +658,19 @@
       "go_to_cart": "Go to cart",
       "added_to_wishlist": "is added to your wish list.",
       "go_to_wishlist": "Go to wishlist"
+    },
+    "fbt": {
+      "this_item": "Acest produs:",
+      "option": "Opțiune pentru {{ product }}",
+      "selected_one": "Produse selectate: {{ number }}",
+      "selected_other": "Produse selectate: {{ number }}",
+      "save": "Economisești {{ amount }}"
+    },
+    "delivery_estimate": {
+      "label": "Livrare estimată:",
+      "order_within": "Comandă în următoarele {{ time }} și primești {{ date }}",
+      "hours_minutes": "{{ hours }} h {{ minutes }} min",
+      "minutes": "{{ minutes }} min"
     }
   },
   "localization": {

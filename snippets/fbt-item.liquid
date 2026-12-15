@@ -1,0 +1,57 @@
+{%- comment -%}
+  One product of the "Frequently bought together" box (sections/product-fbt.liquid,
+  common/js/modules/product-fbt.js): checkbox, image, title, price and a variant select.
+
+  Accepts:
+  - item_product {Object} the product
+  - is_current {Boolean} optional: the product of the page (labelled "This item")
+{%- endcomment -%}
+
+{%- liquid
+  assign v = item_product.selected_or_first_available_variant
+  assign item_checked = v.available
+-%}
+<li class="tm-fbt__item{% if item_checked %} is-checked{% endif %}{% unless v.available %} is-unavailable{% endunless %}" data-fbt-item data-product-id="{{ item_product.id }}"{% if is_current %} data-fbt-current{% endif %}>
+  <a href="{{ item_product.url }}" class="tm-fbt__media" tabindex="-1" aria-hidden="true">
+    {%- assign item_media = v.featured_media | default: item_product.featured_media -%}
+    {%- if item_media -%}
+      {{ item_media | image_url: width: 360 | image_tag: loading: 'lazy', widths: '180, 270, 360', sizes: '(min-width: 992px) 180px, 96px', alt: '', data-fbt-image: '' }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </a>
+
+  <div class="tm-fbt__info">
+    <label class="tm-fbt__check">
+      <input
+        type="checkbox"
+        data-fbt-check
+        {% if item_checked %}checked{% endif %}
+        {% unless v.available %}disabled{% endunless %}
+      >
+      <span class="tm-fbt__box" aria-hidden="true"></span>
+      <span class="tm-fbt__title">
+        {%- if is_current -%}<span class="tm-fbt__this">{{ 'sections.fbt.this_item' | t }}</span> {% endif -%}
+        {{ item_product.title | escape }}
+      </span>
+    </label>
+
+    <p class="tm-fbt__price">
+      <span data-fbt-price>{{ v.price | money }}</span>
+      <s data-fbt-compare{% unless v.compare_at_price > v.price %} hidden{% endunless %}>{{ v.compare_at_price | money }}</s>
+    </p>
+
+    {%- unless item_product.has_only_default_variant -%}
+      <select class="tm-fbt__select" data-fbt-variant aria-label="{{ 'sections.fbt.option' | t: product: item_product.title }}">
+        {%- for variant in item_product.variants -%}
+          <option value="{{ variant.id }}"{% if variant.id == v.id %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>{{ variant.title | escape }}</option>
+        {%- endfor -%}
+      </select>
+    {%- endunless -%}
+  </div>
+
+  <script type="application/json" data-fbt-variants>
+    [{%- for variant in item_product.variants -%}{"id":{{ variant.id }},"price":{{ variant.price }},"compare_at_price":{{ variant.compare_at_price | default: 0 }},"available":{{ variant.available }},"image":{% if variant.featured_media %}{{ variant.featured_media | image_url: width: 360 | json }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]
+  </script>
+  <input type="hidden" value="{{ v.id }}" data-fbt-id>
+</li>

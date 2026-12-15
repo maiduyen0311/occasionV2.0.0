@@ -49,6 +49,35 @@ It is a full rebuild of our 2018 Occasion theme; this upload is the new 2.0 code
 
 and without the FAQ “I bought Occasion 1.x. Do I get 2.0?” in the description.
 
+## Update 2.1.0 — December 2026 (ready to paste)
+
+Upload the new Main File (`1-main-file/occasion-themeforest-v2.1.0.zip`) and the regular Theme
+Preview (`3-theme-preview/occasion-preview-v2.1.0.zip`: the Black Friday preview is replaced).
+
+```
+Hello,
+
+Update to version 2.1.0:
+- NEW: Frequently bought together, a product page section: the product of the page plus up to 3
+  products (hand-picked per product, Search & Discovery complementary or related products), with
+  checkboxes, option selects, a running total with savings and one "add selected to cart" button.
+- NEW: Delivery estimate: "Order within 2h 15m and get it by ..." with the merchant's cutoff time,
+  business days, holidays and a holiday deadline message, on the product page, quick view, mini cart
+  and cart page. Settings: Theme settings > Delivery estimate.
+- Theme Preview: the Black Friday sale ended, the regular preview image is back.
+
+How to test:
+- Open any product on https://occasion-demo-2.myshopify.com/ : the delivery estimate is under the
+  buy buttons and "Complete the look" (Frequently bought together) is below the product.
+- Add a product to the cart: the mini cart and the cart page show the delivery estimate too.
+
+The three theme zips (themes/ folder) pass Shopify Theme Check with 0 errors. The documentation and
+its changelog (documentation/help.html) are updated.
+
+Thank you for your time.
+iPhoenix Themes - support@iphoenixthemes.com
+```
+
 ## Later updates
 
 ```

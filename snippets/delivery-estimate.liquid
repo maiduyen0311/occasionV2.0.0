@@ -1,0 +1,99 @@
+{%- comment -%}
+  Estimated delivery dates, "Order within …" countdown and holiday deadline.
+  Dates are computed in the browser by common/js/modules/delivery-estimate.js from the store
+  rules in Theme settings → Delivery estimate (JSON printed by layout/theme.liquid), so cached
+  pages never show stale dates. Hidden until the script fills it (and when the feature is off).
+
+  Accepts:
+  - product {Object} optional: per-product overrides from the integer metafields
+      custom.processing_days, custom.delivery_min_days, custom.delivery_max_days.
+      Nothing is shown when the product is sold out or does not need shipping.
+  - variant {Object} optional: variant shown with `product` (default: first available)
+  - items {Array} optional: cart line items; the slowest overrides in the cart win
+  - label {String} optional: label before the date range (default: translated "Estimated delivery:")
+  - layout {String} 'product' (product page rows) | 'compact' (quick view, cart)
+
+  Usage:
+  {% render 'delivery-estimate', product: product, label: section.settings.delivery_estimate_label %}
+  {% render 'delivery-estimate', items: cart.items, layout: 'compact' %}
+{%- endcomment -%}
+
+{%- liquid
+  assign show_estimate = settings.delivery_enable
+  if product
+    assign shown_variant = variant | default: product.selected_or_first_available_variant
+    if product.available == false or shown_variant.requires_shipping == false
+      assign show_estimate = false
+    endif
+  endif
+-%}
+{%- if show_estimate -%}
+  {%- liquid
+    # -1 = no override (the store rules apply)
+    assign processing = -1
+    assign min_days = -1
+    assign max_days = -1
+    assign source_count = 0
+    if product
+      assign source_count = 1
+    elsif items
+      assign source_count = items.size
+    endif
+    for i in (1..source_count)
+      if source_count == 0
+        break
+      endif
+      if product
+        assign source = product
+      else
+        assign source = items[forloop.index0].product
+      endif
+      assign v = source.metafields.custom.processing_days.value
+      if v != blank
+        assign v = v | plus: 0
+        if v > processing
+          assign processing = v
+        endif
+      endif
+      assign v = source.metafields.custom.delivery_min_days.value
+      if v != blank
+        assign v = v | plus: 0
+        if v > min_days
+          assign min_days = v
+        endif
+      endif
+      assign v = source.metafields.custom.delivery_max_days.value
+      if v != blank
+        assign v = v | plus: 0
+        if v > max_days
+          assign max_days = v
+        endif
+      endif
+    endfor
+    assign layout = layout | default: 'product'
+    if label == blank
+      assign label = 'sections.delivery_estimate.label' | t
+    endif
+  -%}
+  <div
+    class="tm-delivery tm-delivery--{{ layout }}"
+    data-delivery-estimate
+    {% if processing >= 0 %}data-processing="{{ processing }}"{% endif %}
+    {% if min_days >= 0 %}data-min="{{ min_days }}"{% endif %}
+    {% if max_days >= 0 %}data-max="{{ max_days }}"{% endif %}
+    hidden
+  >
+    <p class="tm-delivery__row tm-delivery__row--countdown" data-delivery-countdown hidden>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg>
+      <span data-delivery-countdown-text></span>
+    </p>
+    <p class="tm-delivery__row">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1" y="7" width="14" height="10"/><path d="M15 11h4l3 3v3h-7zM6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+      <span><strong class="tm-delivery__label">{{ label | escape }}</strong> <span data-delivery-range></span></span>
+    </p>
+    <p class="tm-delivery__row tm-delivery__row--deadline" data-delivery-deadline hidden>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4M12 13v4M10 15h4"/></svg>
+      <span data-delivery-deadline-text></span>
+    </p>
+  </div>
+{%- endif -%}

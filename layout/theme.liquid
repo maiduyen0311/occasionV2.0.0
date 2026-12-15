@@ -205,6 +205,37 @@
       };
     </script>
 
+    {%- if settings.delivery_enable -%}
+      {%- comment -%}
+        Store rules for snippets/delivery-estimate.liquid → common/js/modules/delivery-estimate.js.
+        tz = the store's UTC offset ("+0700"): cutoffs follow the store clock, not the shopper's.
+      {%- endcomment -%}
+      <script type="application/json" id="TmDeliveryConfig">
+        {
+          "tz": {{ 'now' | date: '%z' | json }},
+          "locale": {{ request.locale.iso_code | json }},
+          "cutoff": {{ settings.delivery_cutoff_hour | json }},
+          "processing": {{ settings.delivery_processing_days | json }},
+          "min": {{ settings.delivery_min_days | json }},
+          "max": {{ settings.delivery_max_days | json }},
+          "days": {{ settings.delivery_days | json }},
+          "holidays": {{ settings.delivery_holidays | json }},
+          "format": {{ settings.delivery_date_format | json }},
+          "countdown": {{ settings.delivery_show_countdown | json }},
+          "deadline": {
+            "date": {{ settings.delivery_deadline_date | json }},
+            "text": {{ settings.delivery_deadline_text | json }},
+            "days": {{ settings.delivery_deadline_days | json }}
+          },
+          "strings": {
+            "orderWithin": {{ 'sections.delivery_estimate.order_within' | t: time: '[time]', date: '[date]' | json }},
+            "hoursMinutes": {{ 'sections.delivery_estimate.hours_minutes' | t: hours: '[hours]', minutes: '[minutes]' | json }},
+            "minutes": {{ 'sections.delivery_estimate.minutes' | t: minutes: '[minutes]' | json }}
+          }
+        }
+      </script>
+    {%- endif -%}
+
     {%- if settings.predictive_search_enabled -%}
       {%- comment -%}
         `predictive-search.js` defines a custom element that `extends SearchForm`.

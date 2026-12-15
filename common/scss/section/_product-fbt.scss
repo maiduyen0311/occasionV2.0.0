@@ -1,0 +1,288 @@
+// =============================================================================
+// Frequently bought together — sections/product-fbt.liquid, snippets/fbt-item.liquid
+// Cards joined by "+" and a total box (desktop); stacked rows on phones.
+// =============================================================================
+@use '../tokens' as *;
+
+.tm-fbt[hidden] { display: none; }
+
+.tm-fbt__heading {
+  margin: 0 0 32px;
+  color: $color-heading;
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.tm-fbt__list {
+  --fbt-gap: 44px;
+  display: flex;
+  align-items: stretch;
+  gap: var(--fbt-gap);
+  margin: 0;
+  padding: 0;
+}
+
+.tm-fbt__item {
+  display: flex;
+  flex: 0 1 200px;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  transition: opacity 0.2s ease;
+
+  &.is-unavailable { opacity: 0.55; }
+}
+
+.tm-fbt__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  border: 1px solid $color-border;
+  border-radius: var(--radius-card-sm, 8px);
+  background: #fff;
+
+  img,
+  svg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: contain;
+    transition: opacity 0.2s ease;
+  }
+
+  // "+" between two products, centred on the image (the link is aria-hidden)
+  .tm-fbt__item + .tm-fbt__item &::before {
+    content: '+';
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    width: var(--fbt-gap);
+    color: $color-text-light;
+    font-size: 28px;
+    font-weight: 300;
+    line-height: 1;
+    text-align: center;
+    transform: translateY(-50%);
+  }
+}
+
+.tm-fbt__item:not(.is-checked) .tm-fbt__media img { opacity: 0.45; }
+
+.tm-fbt__info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tm-fbt__check {
+  position: relative;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+}
+
+// custom square checkbox: accent fill + tick in the accent's text colour
+.tm-fbt__box {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border: 1px solid $color-border-strong;
+  border-radius: 3px;
+  background: #fff;
+  color: $color-on-accent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 5px;
+    width: 5px;
+    height: 9px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    opacity: 0;
+    transform: rotate(45deg);
+  }
+
+  input:checked + & {
+    border-color: $color-accent;
+    background: $color-accent;
+
+    &::after { opacity: 1; }
+  }
+
+  input:focus-visible + & { outline: 2px solid $color-heading; outline-offset: 2px; }
+  input:disabled + & { background: $color-bg-alt; }
+}
+
+.tm-fbt__title {
+  display: -webkit-box;
+  overflow: hidden;
+  color: $color-product-title;
+  font-size: 15px;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.tm-fbt__this {
+  color: $color-heading;
+  font-weight: 600;
+}
+
+.tm-fbt__price {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0;
+  padding-left: 28px;
+  color: var(--color-price, #{$color-heading-hex});
+  font-size: 15px;
+  font-weight: 600;
+
+  s { color: $color-text-light; font-weight: 400; }
+}
+
+.tm-fbt__select {
+  width: calc(100% - 28px);
+  margin-left: 28px;
+  padding: 7px 30px 7px 10px;
+  border: 1px solid $color-border;
+  border-radius: $radius-button;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23383838' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    right 10px center / 12px no-repeat;
+  color: $color-text;
+  font: inherit;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  appearance: none;
+  cursor: pointer;
+}
+
+.tm-fbt__summary {
+  padding: 26px 24px;
+  border: 1px solid $color-border;
+  border-radius: var(--radius-card, 12px);
+  background: $color-bg-alt;
+  text-align: center;
+}
+
+.tm-fbt__total-label {
+  margin: 0 0 4px;
+  color: $color-text;
+  font-size: 15px;
+}
+
+.tm-fbt__total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px 10px;
+  margin: 0;
+
+  strong {
+    color: var(--color-price, #{$color-heading-hex});
+    font-size: 26px;
+    font-weight: 600;
+  }
+
+  s { color: $color-text-light; font-size: 16px; }
+}
+
+.tm-fbt__count {
+  margin: 4px 0 0;
+  color: $color-text-muted;
+  font-size: 13px;
+}
+
+.tm-fbt__save {
+  margin: 6px 0 0;
+  color: $color-accent-ink;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tm-fbt__add {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 18px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: $radius-button;
+  background: $color-accent;
+  color: $color-on-accent;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+
+  &:hover:not(:disabled) { filter: brightness(0.94); }
+  &:disabled { opacity: 0.45; cursor: not-allowed; }
+  &.is-loading { opacity: 0.6; pointer-events: none; }
+}
+
+.tm-fbt__note {
+  margin: 10px 0 0;
+  color: $color-text-muted;
+  font-size: 13px;
+}
+
+@media (max-width: 991.98px) {
+  .tm-fbt__list { --fbt-gap: 32px; justify-content: center; }
+  .tm-fbt__summary { max-width: 420px; margin-inline: auto; }
+}
+
+// Phones: one row per product (image | details), "+" above the next image
+@media (max-width: 767.98px) {
+  .tm-fbt__heading { margin-bottom: 22px; font-size: 22px; }
+
+  .tm-fbt__list {
+    --fbt-gap: 26px;
+    flex-direction: column;
+  }
+
+  .tm-fbt__item {
+    display: grid;
+    flex: none;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .tm-fbt__item + .tm-fbt__item .tm-fbt__media::before {
+    top: auto;
+    right: 0;
+    bottom: 100%;
+    width: 100%;
+    height: var(--fbt-gap);
+    font-size: 22px;
+    line-height: var(--fbt-gap);
+    transform: none;
+  }
+
+  .tm-fbt__summary { padding: 20px 16px; }
+}

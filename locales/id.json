@@ -646,6 +646,19 @@
       "go_to_cart": "Go to cart",
       "added_to_wishlist": "is added to your wish list.",
       "go_to_wishlist": "Go to wishlist"
+    },
+    "fbt": {
+      "this_item": "Produk ini:",
+      "option": "Opsi untuk {{ product }}",
+      "selected_one": "{{ number }} produk dipilih",
+      "selected_other": "{{ number }} produk dipilih",
+      "save": "Anda hemat {{ amount }}"
+    },
+    "delivery_estimate": {
+      "label": "Perkiraan pengiriman:",
+      "order_within": "Pesan dalam {{ time }} dan terima pada {{ date }}",
+      "hours_minutes": "{{ hours }} j {{ minutes }} m",
+      "minutes": "{{ minutes }} m"
     }
   },
   "localization": {

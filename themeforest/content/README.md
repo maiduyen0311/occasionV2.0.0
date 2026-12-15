@@ -24,9 +24,9 @@ Same structure as the Top Market listing.
 
 | Upload form field | File |
 |---|---|
-| Main File(s) | `1-main-file/occasion-themeforest-v2.0.0.zip` (themes/ with 3 zips, documentation/) |
+| Main File(s) | `1-main-file/occasion-themeforest-v2.1.0.zip` (themes/ with 3 zips, documentation/) |
 | Thumbnail (80 × 80) | `2-thumbnail/thumbnail.png` |
-| Theme Preview (ZIP) | `3-theme-preview/occasion-preview-v2.0.0.zip` — `01_preview.jpg` (590 × 300) + 19 screenshots |
+| Theme Preview (ZIP) | `3-theme-preview/occasion-preview-v2.1.0.zip` — `01_preview.jpg` (590 × 300) + 19 screenshots |
 | Description banners | `4-description-images/01-hero.jpg` … `10-mobile.jpg` (1180 px; host them, see below) |
 | Name, tags, attributes, URLs · Description · Message to the reviewer | `5-listing/` (copies of this folder) |
 

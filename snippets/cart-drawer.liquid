@@ -200,6 +200,10 @@
             <button type="button" data-mini-coupon-remove aria-label="{{ 'sections.cart_page.remove' | t }}">×</button>
           </p>
 
+          {%- if settings.delivery_show_cart and cart.requires_shipping -%}
+            {% render 'delivery-estimate', items: cart.items, layout: 'compact' %}
+          {%- endif -%}
+
           <div class="mini-cart__totals">
             {%- for discount in cart.cart_level_discount_applications -%}
               <p class="mini-cart__row mini-cart__row--discount">

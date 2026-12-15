@@ -72,7 +72,7 @@
   var sidebar = document.getElementById('sidebar');
   var html = '<div class="brand"><img class="brand__mark" src="assets/logo-iphoenix-white.svg" alt="iphoenix" width="132" height="31">' +
     '<a class="brand__logo" href="index.html">Theme <span>guide</span></a>' +
-    '<div class="brand__meta">Occasion theme package · v2.0.0</div></div>' +
+    '<div class="brand__meta">Occasion theme package · v2.1.0</div></div>' +
     '<div class="search"><input type="search" id="navSearch" placeholder="Search the menu…" aria-label="Search the documentation menu"></div>' +
     '<nav class="nav" id="nav" aria-label="Documentation">';
   var flat = [];

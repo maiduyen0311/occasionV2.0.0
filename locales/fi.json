@@ -646,6 +646,19 @@
       "go_to_cart": "Go to cart",
       "added_to_wishlist": "is added to your wish list.",
       "go_to_wishlist": "Go to wishlist"
+    },
+    "fbt": {
+      "this_item": "Tämä tuote:",
+      "option": "Vaihtoehto tuotteelle {{ product }}",
+      "selected_one": "{{ number }} tuote valittu",
+      "selected_other": "{{ number }} tuotetta valittu",
+      "save": "Säästät {{ amount }}"
+    },
+    "delivery_estimate": {
+      "label": "Arvioitu toimitus:",
+      "order_within": "Tilaa {{ time }} kuluessa, niin saat sen {{ date }}",
+      "hours_minutes": "{{ hours }} h {{ minutes }} min",
+      "minutes": "{{ minutes }} min"
     }
   },
   "localization": {

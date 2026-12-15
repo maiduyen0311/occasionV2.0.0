@@ -646,6 +646,19 @@
       "go_to_cart": "Go to cart",
       "added_to_wishlist": "is added to your wish list.",
       "go_to_wishlist": "Go to wishlist"
+    },
+    "fbt": {
+      "this_item": "Ez a termék:",
+      "option": "{{ product }} – opció",
+      "selected_one": "{{ number }} termék kiválasztva",
+      "selected_other": "{{ number }} termék kiválasztva",
+      "save": "Megtakarítás: {{ amount }}"
+    },
+    "delivery_estimate": {
+      "label": "Várható kézbesítés:",
+      "order_within": "Rendeljen {{ time }} belül, és {{ date }} megkapja",
+      "hours_minutes": "{{ hours }} ó {{ minutes }} p",
+      "minutes": "{{ minutes }} p"
     }
   },
   "localization": {

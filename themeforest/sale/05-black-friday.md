@@ -126,8 +126,12 @@ Không gửi hàng loạt cho danh sách lạ.
 
 ## 4. Ngày 8/12 — tắt sale
 
-- [ ] ThemeForest: giá về **$48** (hoặc discount tự hết); Theme Preview = `dist/themeforest-upload/3-theme-preview/occasion-preview-v2.0.0.zip`
+> **15/12: đã làm trong code cùng bản 2.1.0.** Intro `enabled: false` (cache `?v=20261215`), preview thường
+> `occasion-preview-v2.1.0.zip` (badge "2.1 UPDATE"), description không còn banner sale. Gói upload và lời nhắn
+> reviewer: `dist/themeforest-upload/` và `themeforest/content/05-message-to-reviewer.md` mục "Update 2.1.0".
+
+- [ ] ThemeForest: giá về **$48** (hoặc discount tự hết); Theme Preview = `dist/themeforest-upload/3-theme-preview/occasion-preview-v2.1.0.zip`
       (bản thường, `npm run release`); xoá khối banner Black Friday ở đầu Description; bỏ ghim comment.
-- [ ] Page intro: dải sale tự ẩn từ 8/12. Khi rảnh đặt `enabled: false` trong `page-intro/assets/intro.js` và upload lại.
+- [x] Page intro: `enabled: false` trong `page-intro/assets/intro.js` (15/12) — **upload lại `index.html` + `assets/intro.js` + `assets/intro.css`**.
 - [ ] YouTube: xoá dòng Black Friday trong mô tả và bình luận ghim.
 - [ ] GA4 › Traffic acquisition › campaign `black-friday-2026`: lượt vào, `buy_click`; Envato: số sale 27/11 → 7/12 so với 2 tuần trước.

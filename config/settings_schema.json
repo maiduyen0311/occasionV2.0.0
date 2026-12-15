@@ -2,7 +2,7 @@
   {
     "name": "theme_info",
     "theme_name": "Occasion",
-    "theme_version": "2.0.0",
+    "theme_version": "2.1.0",
     "theme_author": "iPhoenix Themes",
     "theme_documentation_url": "https://iphoenixthemes.com/themes/occasion/documentation/",
     "theme_support_url": "https://iphoenixthemes.com/themes/occasion/#support"
@@ -1462,6 +1462,163 @@
         "label": "Free shipping threshold (in cents)",
         "default": 7500,
         "info": "Cents — e.g. 7500 = $75.00. Set to 0 to disable the threshold."
+      }
+    ]
+  },
+  {
+    "name": "Delivery estimate",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Shows the estimated delivery dates, an \"Order within 2h 15m\" countdown before your daily cutoff and an optional holiday deadline on the product page, quick view and cart. Dates are counted in business days on your store clock (Settings → General → Time zone). Per product, override with the integer metafields custom.processing_days, custom.delivery_min_days and custom.delivery_max_days."
+      },
+      {
+        "type": "checkbox",
+        "id": "delivery_enable",
+        "label": "Show estimated delivery",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "delivery_cutoff_hour",
+        "label": "Daily order cutoff",
+        "min": 1,
+        "max": 24,
+        "step": 1,
+        "unit": "h",
+        "default": 14,
+        "info": "Orders after this hour count from the next business day. 24 = midnight."
+      },
+      {
+        "type": "range",
+        "id": "delivery_processing_days",
+        "label": "Processing time",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "unit": "d",
+        "default": 1,
+        "info": "Business days before the order ships. 0 = ships the same day."
+      },
+      {
+        "type": "range",
+        "id": "delivery_min_days",
+        "label": "Shipping time — fastest",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "d",
+        "default": 3
+      },
+      {
+        "type": "range",
+        "id": "delivery_max_days",
+        "label": "Shipping time — slowest",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "d",
+        "default": 5
+      },
+      {
+        "type": "select",
+        "id": "delivery_days",
+        "label": "Business days",
+        "options": [
+          {
+            "value": "mon_fri",
+            "label": "Monday to Friday"
+          },
+          {
+            "value": "mon_sat",
+            "label": "Monday to Saturday"
+          },
+          {
+            "value": "all",
+            "label": "Every day"
+          }
+        ],
+        "default": "mon_fri"
+      },
+      {
+        "type": "textarea",
+        "id": "delivery_holidays",
+        "label": "Holidays (no shipping, no delivery)",
+        "default": "12-25, 01-01",
+        "info": "Separate with commas. 12-25 repeats every year; 2027-02-17 is one date only."
+      },
+      {
+        "type": "select",
+        "id": "delivery_date_format",
+        "label": "Date format",
+        "options": [
+          {
+            "value": "short",
+            "label": "Fri, Dec 19"
+          },
+          {
+            "value": "long",
+            "label": "Friday, December 19"
+          },
+          {
+            "value": "numeric",
+            "label": "12/19"
+          }
+        ],
+        "default": "short",
+        "info": "Written in the storefront language."
+      },
+      {
+        "type": "checkbox",
+        "id": "delivery_show_countdown",
+        "label": "Show \"Order within\" countdown",
+        "default": true,
+        "info": "Shown during the last 24 hours before the cutoff."
+      },
+      {
+        "type": "checkbox",
+        "id": "delivery_show_quick_view",
+        "label": "Show in quick view",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "delivery_show_cart",
+        "label": "Show in mini cart and cart page",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Holiday deadline"
+      },
+      {
+        "type": "paragraph",
+        "content": "Tells shoppers the last day to order for a date, e.g. Christmas Eve. The theme works out that day from the rules above and hides the message once it has passed."
+      },
+      {
+        "type": "text",
+        "id": "delivery_deadline_date",
+        "label": "Deliver by",
+        "placeholder": "2026-12-24",
+        "info": "Format YYYY-MM-DD. Leave empty to turn the message off."
+      },
+      {
+        "type": "text",
+        "id": "delivery_deadline_text",
+        "label": "Message",
+        "default": "Order by [date] to get it in time for Christmas",
+        "info": "[date] is replaced by the last order day."
+      },
+      {
+        "type": "range",
+        "id": "delivery_deadline_days",
+        "label": "Show the message",
+        "min": 3,
+        "max": 60,
+        "step": 1,
+        "unit": "d",
+        "default": 21,
+        "info": "Days before the last order day."
       }
     ]
   }

@@ -686,8 +686,16 @@
         {%- endif -%}
 
         {%- if section.settings.show_delivery_info -%}
+          {%- comment -%} Auto: dates + cutoff countdown from Theme settings → Delivery estimate {%- endcomment -%}
+          {%- liquid
+            assign auto_delivery = false
+            if section.settings.delivery_estimate_mode == 'auto' and settings.delivery_enable
+              assign auto_delivery = true
+              render 'delivery-estimate', product: product, variant: current_variant, label: section.settings.delivery_estimate_label
+            endif
+          -%}
           <ul class="main-product__delivery" role="list">
-            {%- if section.settings.delivery_estimate_text != blank -%}
+            {%- if auto_delivery == false and section.settings.delivery_estimate_text != blank -%}
               <li>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
                 <span><strong>{{ section.settings.delivery_estimate_label | default: 'Estimated Delivery:' }}</strong> {{ section.settings.delivery_estimate_text }}</span>
@@ -2013,6 +2021,17 @@
       "default": true
     },
     {
+      "type": "select",
+      "id": "delivery_estimate_mode",
+      "label": "Estimated delivery",
+      "options": [
+        { "value": "auto", "label": "Automatic dates and countdown" },
+        { "value": "text", "label": "Custom text" }
+      ],
+      "default": "auto",
+      "info": "Automatic dates follow Theme settings → Delivery estimate (cutoff, processing and shipping days, holidays)."
+    },
+    {
       "type": "text",
       "id": "delivery_estimate_label",
       "label": "Estimated delivery label",
@@ -2022,7 +2041,8 @@
       "type": "text",
       "id": "delivery_estimate_text",
       "label": "Estimated delivery text",
-      "default": "Jan 20 - Jan 24"
+      "default": "Jan 20 - Jan 24",
+      "info": "Used with Custom text."
     },
     {
       "type": "text",

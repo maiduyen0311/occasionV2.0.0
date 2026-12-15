@@ -670,6 +670,19 @@
       "go_to_cart": "Go to cart",
       "added_to_wishlist": "is added to your wish list.",
       "go_to_wishlist": "Go to wishlist"
+    },
+    "fbt": {
+      "this_item": "Tento produkt:",
+      "option": "Možnosť pre {{ product }}",
+      "selected_one": "Vybrané položky: {{ number }}",
+      "selected_other": "Vybrané položky: {{ number }}",
+      "save": "Ušetríte {{ amount }}"
+    },
+    "delivery_estimate": {
+      "label": "Predpokladané doručenie:",
+      "order_within": "Objednajte do {{ time }} a doručíme {{ date }}",
+      "hours_minutes": "{{ hours }} h {{ minutes }} min",
+      "minutes": "{{ minutes }} min"
     }
   },
   "localization": {

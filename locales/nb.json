@@ -646,6 +646,19 @@
       "go_to_cart": "Go to cart",
       "added_to_wishlist": "is added to your wish list.",
       "go_to_wishlist": "Go to wishlist"
+    },
+    "fbt": {
+      "this_item": "Denne varen:",
+      "option": "Alternativ for {{ product }}",
+      "selected_one": "{{ number }} vare valgt",
+      "selected_other": "{{ number }} varer valgt",
+      "save": "Du sparer {{ amount }}"
+    },
+    "delivery_estimate": {
+      "label": "Forventet levering:",
+      "order_within": "Bestill innen {{ time }} og få den {{ date }}",
+      "hours_minutes": "{{ hours }} t {{ minutes }} min",
+      "minutes": "{{ minutes }} min"
     }
   },
   "localization": {

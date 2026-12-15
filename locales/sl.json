@@ -670,6 +670,19 @@
       "go_to_cart": "Go to cart",
       "added_to_wishlist": "is added to your wish list.",
       "go_to_wishlist": "Go to wishlist"
+    },
+    "fbt": {
+      "this_item": "Ta izdelek:",
+      "option": "Možnost za {{ product }}",
+      "selected_one": "Izbrani izdelki: {{ number }}",
+      "selected_other": "Izbrani izdelki: {{ number }}",
+      "save": "Prihranite {{ amount }}"
+    },
+    "delivery_estimate": {
+      "label": "Predvidena dostava:",
+      "order_within": "Naročite v {{ time }} in prejmite {{ date }}",
+      "hours_minutes": "{{ hours }} h {{ minutes }} min",
+      "minutes": "{{ minutes }} min"
     }
   },
   "localization": {

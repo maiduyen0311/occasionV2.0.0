@@ -646,6 +646,19 @@
       "go_to_cart": "Xem giỏ hàng",
       "added_to_wishlist": "đã được thêm vào danh sách yêu thích.",
       "go_to_wishlist": "Xem yêu thích"
+    },
+    "fbt": {
+      "this_item": "Sản phẩm này:",
+      "option": "Tuỳ chọn cho {{ product }}",
+      "selected_one": "Đã chọn {{ number }} sản phẩm",
+      "selected_other": "Đã chọn {{ number }} sản phẩm",
+      "save": "Tiết kiệm {{ amount }}"
+    },
+    "delivery_estimate": {
+      "label": "Dự kiến giao hàng:",
+      "order_within": "Đặt trong {{ time }} nữa để nhận hàng {{ date }}",
+      "hours_minutes": "{{ hours }} giờ {{ minutes }} phút",
+      "minutes": "{{ minutes }} phút"
     }
   },
   "localization": {

@@ -646,6 +646,19 @@
       "go_to_cart": "Go to cart",
       "added_to_wishlist": "is added to your wish list.",
       "go_to_wishlist": "Go to wishlist"
+    },
+    "fbt": {
+      "this_item": "Този продукт:",
+      "option": "Опция за {{ product }}",
+      "selected_one": "Избрани продукти: {{ number }}",
+      "selected_other": "Избрани продукти: {{ number }}",
+      "save": "Спестявате {{ amount }}"
+    },
+    "delivery_estimate": {
+      "label": "Очаквана доставка:",
+      "order_within": "Поръчайте в рамките на {{ time }} и го получете на {{ date }}",
+      "hours_minutes": "{{ hours }} ч {{ minutes }} мин",
+      "minutes": "{{ minutes }} мин"
     }
   },
   "localization": {

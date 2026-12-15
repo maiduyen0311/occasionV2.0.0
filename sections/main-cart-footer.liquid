@@ -44,6 +44,9 @@
                   </p>
                 {%- endfor -%}
                 <p class="cart-page-footer__total">{{ cart.total_price | money_with_currency }}</p>
+                {%- if settings.delivery_show_cart and cart.requires_shipping -%}
+                  {% render 'delivery-estimate', items: cart.items, layout: 'compact' %}
+                {%- endif -%}
                 <p class="cart-page-footer__tax">
                   {%- if cart.taxes_included -%}
                     {{ 'sections.cart.taxes_included_shipping_at_checkout_without_policy' | t }}

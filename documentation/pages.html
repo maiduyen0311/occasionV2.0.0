@@ -76,7 +76,7 @@
             <tr><td>Urgency</td><td>“25 people are viewing” line, low-stock bar and thresholds, sold-out “Notify me” form.</td></tr>
             <tr><td>Buttons</td><td>Add to cart and Buy it now labels, <strong>Buy It Now button style</strong> (theme button, or Shopify accelerated checkout with Shop Pay / Apple Pay / PayPal), <strong>pickup availability</strong>, <strong>gift card recipient form</strong>, sticky add-to-cart bar on mobile, subtotal.</td></tr>
             <tr><td>Action row</td><td>Size guide (write the size chart in <em>Size guide modal content</em>), Ask a question (page link or email), Add compare.</td></tr>
-            <tr><td>Terms &amp; delivery</td><td>Terms checkbox and link, free-shipping bar, trust strip, estimated delivery and free shipping text.</td></tr>
+            <tr><td>Terms &amp; delivery</td><td>Terms checkbox and link, free-shipping bar, trust strip, estimated delivery and free shipping text. <strong>Estimated delivery</strong>: <em>Automatic dates and countdown</em> (default) uses the rules in <a href="customize.html#delivery">Theme settings → Delivery estimate</a>; <em>Custom text</em> shows your own text instead.</td></tr>
           </tbody>
         </table>
         <h4>Shown automatically when your store uses them</h4>
@@ -92,11 +92,20 @@
         <ul>
           <li><strong>Product tabs</strong>: Description (uses the product description), Reviews (summary and sample reviews), Size &amp; Fit (size table), Shipping &amp; Return and Custom tabs. Add, remove or reorder them as blocks. <strong>Tabs style</strong>: <em>Boxed</em> (centred titles with + / −) or <em>Underline</em> (full-width row, active tab underlined). On phones the tabs turn into an accordion.</li>
           <li><strong>Product reviews</strong>: choose your reviews app as <em>Provider</em> (Shopify, Judge.me, Loox, Yotpo, Stamped), or <em>Static</em> to show the sample review blocks.</li>
+          <li><strong>Bought together</strong>: right under the product information. The product of the page plus 1–3 other products, each with a checkbox and an option select, a running total and one <em>Add selected to cart</em> button. See below.</li>
           <li><strong>Related products</strong> (Shopify recommendations) and <strong>Recently viewed</strong> carousels.</li>
         </ul>
         <div class="tip"><strong>Different layout for some products?</strong> Use the template menu in the editor to <strong>Create template</strong> (for example <em>product.no-size</em>), change it, then assign it to products in the admin (<em>Theme template</em> on the product page).</div>
         <h4>Bundle: buy more, save more</h4>
         <p>Product information → <strong>Bundle (buy more, save more)</strong>: pick up to 6 products, the heading (e.g. “Buy 3 get 20% OFF”) and the discount preview. Shoppers tick items, choose size and colour, and add them all at once. The preview only shows the price: create the matching <em>automatic discount</em> in Shopify admin → Discounts (e.g. 20% off, minimum quantity 3). The same block is available in the <em>Deal of the week</em> section.</p>
+        <h4 id="fbt">Frequently bought together</h4>
+        <p>Section <strong>Bought together</strong> (in the product template, under Product information; Home Fashion #1 and #2 call it “Complete the look”). It picks the products to show in this order:</p>
+        <ol>
+          <li><strong>Hand-picked, per product</strong>: create a product metafield in Settings → Custom data → Products with namespace and key <code>custom.frequently_bought_together</code>, type <em>Product</em>, <em>List of products</em>. Fill it on any product to choose exactly what goes with it.</li>
+          <li><strong>Automatic</strong>: Shopify product recommendations. <em>Complementary</em> products are the ones you choose per product in the free <strong>Search &amp; Discovery</strong> app (Recommendations → Complementary products); <em>related</em> products are Shopify’s automatic picks. Setting <em>Automatic products</em>: complementary then related, complementary only, related, or none.</li>
+          <li><strong>Fallback products</strong> of the section, when a product has nothing else to suggest.</li>
+        </ol>
+        <p>Sold-out products are skipped, and the section hides itself when there is nothing to pair. <em>Products added to this one</em> sets how many (1–3). The total shows compare-at savings; set a <em>Discount preview</em> (e.g. 10% from 2 items) only together with a matching <em>automatic discount</em> in Shopify admin → Discounts, because the preview does not apply the discount by itself.</p>
       </section>
 
       <!-- ============================================================ -->
@@ -171,7 +180,7 @@
 
       <nav class="pager" id="pager" aria-label="Previous and next page"></nav>
       <footer class="doc-footer">
-        Occasion theme package · v2.0.0 · Questions? See <a href="help.html#support">Support</a>.
+        Occasion theme package · v2.1.0 · Questions? See <a href="help.html#support">Support</a>.
       </footer>
     </div>
   </main>

@@ -646,6 +646,19 @@
       "go_to_cart": "Go to cart",
       "added_to_wishlist": "is added to your wish list.",
       "go_to_wishlist": "Go to wishlist"
+    },
+    "fbt": {
+      "this_item": "이 상품:",
+      "option": "{{ product }} 옵션",
+      "selected_one": "{{ number }}개 선택됨",
+      "selected_other": "{{ number }}개 선택됨",
+      "save": "{{ amount }} 절약"
+    },
+    "delivery_estimate": {
+      "label": "예상 배송일:",
+      "order_within": "{{ time }} 안에 주문하면 {{ date }}에 받을 수 있어요",
+      "hours_minutes": "{{ hours }}시간 {{ minutes }}분",
+      "minutes": "{{ minutes }}분"
     }
   },
   "localization": {

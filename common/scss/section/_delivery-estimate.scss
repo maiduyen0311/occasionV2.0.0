@@ -1,0 +1,77 @@
+// =============================================================================
+// Estimated delivery — snippets/delivery-estimate.liquid (common/js/modules/delivery-estimate.js)
+// 'product': rows like .main-product__delivery; 'compact': quick view, mini cart, cart page.
+// =============================================================================
+@use '../tokens' as *;
+
+.tm-delivery {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+
+  &[hidden],
+  [hidden] { display: none; }
+}
+
+.tm-delivery__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: #2f2f2f;
+  font-size: 16px;
+  line-height: 1.45;
+
+  svg { flex-shrink: 0; width: 26px; height: 22px; color: #333; }
+  strong { font-weight: 600; }
+}
+
+.tm-delivery__label { font-weight: 500 !important; }
+
+// "Order within 2h 15m and get it by …": tinted with the accent colour
+.tm-delivery__row--countdown {
+  padding: 10px 14px;
+  border-radius: $radius-button;
+  background: color-mix(in srgb, var(--color-accent, #{$color-accent-hex}) 10%, #fff);
+
+  svg { color: $color-accent-ink; }
+  strong { color: $color-accent-ink; }
+}
+
+.tm-delivery__row--deadline {
+  svg { color: $color-accent-ink; }
+  strong { color: $color-heading; }
+}
+
+// Quick view, mini cart, cart page
+.tm-delivery--compact {
+  gap: 6px;
+  margin: 12px 0;
+
+  .tm-delivery__row {
+    gap: 8px;
+    font-size: 13px;
+
+    svg { width: 18px; height: 16px; }
+  }
+
+  .tm-delivery__row--countdown { padding: 7px 10px; }
+}
+
+// Mini cart: one line only, so the item list keeps its room — the countdown (it already
+// names the date), else the date range; the holiday deadline stays on the product and cart pages
+.mini-cart .tm-delivery {
+  margin: 10px 0 12px;
+
+  .tm-delivery__row--deadline,
+  .tm-delivery__row--countdown:not([hidden]) + .tm-delivery__row { display: none; }
+}
+
+// Cart page: right-aligned totals column on desktop
+.cart-page-footer .tm-delivery--compact {
+  align-items: flex-end;
+  text-align: left;
+
+  @media (max-width: 767.98px) { align-items: stretch; }
+}

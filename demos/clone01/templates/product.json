@@ -249,11 +249,33 @@
         "text"
       ],
       "disabled": true
+    },
+    "fbt": {
+      "type": "product-fbt",
+      "settings": {
+        "heading": "Complete the look",
+        "auto_source": "complementary",
+        "products": [
+          "rainbow-stripe-crop-t-shirt",
+          "red-bow-bardot-top",
+          "bell-sleeve-crochet-top"
+        ],
+        "max_products": 2,
+        "total_label": "Total price:",
+        "button_label": "Add the look to bag",
+        "discount": 0,
+        "discount_min_items": 2,
+        "discount_note": "Discount applied at checkout",
+        "color_scheme": "scheme-1",
+        "padding_top": 20,
+        "padding_bottom": 36
+      }
     }
   },
   "order": [
     "sidebar",
     "main",
+    "fbt",
     "tabs",
     "reviews",
     "related-products",

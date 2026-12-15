@@ -658,6 +658,19 @@
       "go_to_cart": "Go to cart",
       "added_to_wishlist": "is added to your wish list.",
       "go_to_wishlist": "Go to wishlist"
+    },
+    "fbt": {
+      "this_item": "Este item:",
+      "option": "Opção para {{ product }}",
+      "selected_one": "{{ number }} item selecionado",
+      "selected_other": "{{ number }} itens selecionados",
+      "save": "Você economiza {{ amount }}"
+    },
+    "delivery_estimate": {
+      "label": "Entrega estimada:",
+      "order_within": "Peça em até {{ time }} e receba em {{ date }}",
+      "hours_minutes": "{{ hours }} h {{ minutes }} min",
+      "minutes": "{{ minutes }} min"
     }
   },
   "localization": {

@@ -646,6 +646,19 @@
       "go_to_cart": "Go to cart",
       "added_to_wishlist": "is added to your wish list.",
       "go_to_wishlist": "Go to wishlist"
+    },
+    "fbt": {
+      "this_item": "この商品:",
+      "option": "{{ product }} のオプション",
+      "selected_one": "{{ number }} 点選択中",
+      "selected_other": "{{ number }} 点選択中",
+      "save": "{{ amount }} お得"
+    },
+    "delivery_estimate": {
+      "label": "お届け予定:",
+      "order_within": "あと {{ time }} 以内のご注文で {{ date }} にお届け",
+      "hours_minutes": "{{ hours }}時間{{ minutes }}分",
+      "minutes": "{{ minutes }}分"
     }
   },
   "localization": {

@@ -646,6 +646,19 @@
       "go_to_cart": "Go to cart",
       "added_to_wishlist": "is added to your wish list.",
       "go_to_wishlist": "Go to wishlist"
+    },
+    "fbt": {
+      "this_item": "Bu ürün:",
+      "option": "{{ product }} seçeneği",
+      "selected_one": "{{ number }} ürün seçildi",
+      "selected_other": "{{ number }} ürün seçildi",
+      "save": "{{ amount }} tasarruf edin"
+    },
+    "delivery_estimate": {
+      "label": "Tahmini teslimat:",
+      "order_within": "{{ time }} içinde sipariş verin, {{ date }} tarihinde teslim alın",
+      "hours_minutes": "{{ hours }} sa {{ minutes }} dk",
+      "minutes": "{{ minutes }} dk"
     }
   },
   "localization": {

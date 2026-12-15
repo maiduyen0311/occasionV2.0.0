@@ -219,11 +219,33 @@
         "banner",
         "text"
       ]
+    },
+    "fbt": {
+      "type": "product-fbt",
+      "settings": {
+        "heading": "Frequently bought together",
+        "auto_source": "complementary",
+        "products": [
+          "duis-aute-pariatur-1",
+          "duis-aute-pariatur-2",
+          "various-versions-have-evolved-over"
+        ],
+        "max_products": 2,
+        "total_label": "Total price:",
+        "button_label": "Add selected to cart",
+        "discount": 0,
+        "discount_min_items": 2,
+        "discount_note": "Discount applied at checkout",
+        "color_scheme": "scheme-1",
+        "padding_top": 20,
+        "padding_bottom": 36
+      }
     }
   },
   "order": [
     "sidebar",
     "main",
+    "fbt",
     "tabs",
     "reviews",
     "related-products",

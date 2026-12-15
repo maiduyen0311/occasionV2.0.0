@@ -646,6 +646,19 @@
       "go_to_cart": "Go to cart",
       "added_to_wishlist": "is added to your wish list.",
       "go_to_wishlist": "Go to wishlist"
+    },
+    "fbt": {
+      "this_item": "本商品：",
+      "option": "{{ product }} 的選項",
+      "selected_one": "已選 {{ number }} 件",
+      "selected_other": "已選 {{ number }} 件",
+      "save": "省下 {{ amount }}"
+    },
+    "delivery_estimate": {
+      "label": "預計送達：",
+      "order_within": "{{ time }} 內下單，預計 {{ date }} 送達",
+      "hours_minutes": "{{ hours }} 小時 {{ minutes }} 分鐘",
+      "minutes": "{{ minutes }} 分鐘"
     }
   },
   "localization": {

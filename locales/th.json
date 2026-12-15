@@ -646,6 +646,19 @@
       "go_to_cart": "Go to cart",
       "added_to_wishlist": "is added to your wish list.",
       "go_to_wishlist": "Go to wishlist"
+    },
+    "fbt": {
+      "this_item": "สินค้านี้:",
+      "option": "ตัวเลือกสำหรับ {{ product }}",
+      "selected_one": "เลือกแล้ว {{ number }} รายการ",
+      "selected_other": "เลือกแล้ว {{ number }} รายการ",
+      "save": "ประหยัด {{ amount }}"
+    },
+    "delivery_estimate": {
+      "label": "วันที่จัดส่งโดยประมาณ:",
+      "order_within": "สั่งซื้อภายใน {{ time }} รับสินค้า {{ date }}",
+      "hours_minutes": "{{ hours }} ชม. {{ minutes }} นาที",
+      "minutes": "{{ minutes }} นาที"
     }
   },
   "localization": {

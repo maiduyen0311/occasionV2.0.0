@@ -327,6 +327,10 @@
       <p class="quick-view__error" data-qv-error role="alert" hidden></p>
     {%- endform -%}
 
+    {%- if settings.delivery_show_quick_view -%}
+      {% render 'delivery-estimate', product: product, variant: current_variant, layout: 'compact' %}
+    {%- endif -%}
+
     {%- liquid
       assign share_url = request.origin | append: product.url | url_encode
       assign share_title = product.title | url_encode

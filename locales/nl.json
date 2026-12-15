@@ -646,6 +646,19 @@
       "go_to_cart": "Go to cart",
       "added_to_wishlist": "is added to your wish list.",
       "go_to_wishlist": "Go to wishlist"
+    },
+    "fbt": {
+      "this_item": "Dit artikel:",
+      "option": "Optie voor {{ product }}",
+      "selected_one": "{{ number }} artikel geselecteerd",
+      "selected_other": "{{ number }} artikelen geselecteerd",
+      "save": "Je bespaart {{ amount }}"
+    },
+    "delivery_estimate": {
+      "label": "Verwachte levering:",
+      "order_within": "Bestel binnen {{ time }} en ontvang het op {{ date }}",
+      "hours_minutes": "{{ hours }} u {{ minutes }} min",
+      "minutes": "{{ minutes }} min"
     }
   },
   "localization": {

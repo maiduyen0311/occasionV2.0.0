@@ -309,3 +309,4 @@ button { font: inherit; cursor: pointer; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+.upgrade + .upgrade { margin-top: 16px; }

@@ -64,6 +64,7 @@ Sau `styles.css`, snippet `theme-styles` render CSS vars runtime từ settings (
   - `header-top-dropdown.js` — `<header-top-dropdown>` (currency, language, search icon dropdown); `newsletter-popup.js`
   - `collection-view.js` — grid / list switcher trang collection (list view chỉ desktop); `compare.js` + `compare-page.js`
   - `deal-product.js` — section Deal of the week; `product-bundle.js` — khối "Buy 3 get 20% OFF" (PDP + Deal)
+  - `product-fbt.js` — section Bought together (Frequently bought together: metafield `custom.frequently_bought_together` → recommendations → fallback); `delivery-estimate.js` — ngày giao dự kiến + đếm ngược giờ chốt đơn (Theme settings → Delivery estimate, JSON `#TmDeliveryConfig` trong `theme.liquid`, snippet `delivery-estimate`)
   - `sales-popup.js` — section Sales popup ("X recently bought"); `money.js` — `formatMoney()` theo `shop.money_format`
   - `oc-notify.js` — popup xác nhận kiểu Occasion cũ (thêm giỏ / thêm wishlist), bật bằng setting `cart_feedback` = popup, `wishlist_popup`; config qua `window.ocSettings` (`theme.liquid`)
 - Dawn JS (`constants.js`, `pubsub.js`, `global.js`, `search-form.js`, `predictive-search.js`, `localization-form.js`...) vẫn load trực tiếp từ `assets/` trong `theme.liquid`

@@ -670,6 +670,19 @@
       "go_to_cart": "Go to cart",
       "added_to_wishlist": "is added to your wish list.",
       "go_to_wishlist": "Go to wishlist"
+    },
+    "fbt": {
+      "this_item": "Ši prekė:",
+      "option": "{{ product }} parinktis",
+      "selected_one": "Pasirinkta prekių: {{ number }}",
+      "selected_other": "Pasirinkta prekių: {{ number }}",
+      "save": "Sutaupote {{ amount }}"
+    },
+    "delivery_estimate": {
+      "label": "Numatomas pristatymas:",
+      "order_within": "Užsakykite per {{ time }} ir gausite {{ date }}",
+      "hours_minutes": "{{ hours }} val. {{ minutes }} min.",
+      "minutes": "{{ minutes }} min."
     }
   },
   "localization": {

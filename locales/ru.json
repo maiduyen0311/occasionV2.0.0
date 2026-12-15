@@ -670,6 +670,19 @@
       "go_to_cart": "Go to cart",
       "added_to_wishlist": "is added to your wish list.",
       "go_to_wishlist": "Go to wishlist"
+    },
+    "fbt": {
+      "this_item": "Этот товар:",
+      "option": "Вариант для {{ product }}",
+      "selected_one": "Выбрано товаров: {{ number }}",
+      "selected_other": "Выбрано товаров: {{ number }}",
+      "save": "Вы экономите {{ amount }}"
+    },
+    "delivery_estimate": {
+      "label": "Ожидаемая доставка:",
+      "order_within": "Закажите в течение {{ time }} и получите {{ date }}",
+      "hours_minutes": "{{ hours }} ч {{ minutes }} мин",
+      "minutes": "{{ minutes }} мин"
     }
   },
   "localization": {
