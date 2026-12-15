@@ -1168,10 +1168,9 @@
 }
 
 // Product page text at the body size and font (Theme settings → Typography → Body text size;
-// Description text font): short description, attributes, live viewers, stock line, the
-// size guide / ask / compare row, delivery info and the tab bodies
+// Description text font): attributes, live viewers, stock line, the size guide / ask / compare
+// row, delivery info and the tab bodies. The short description uses the body font itself.
 .main-product {
-  .main-product__short-desc,
   .main-product__attrs li,
   .main-product__live-viewers,
   .main-product__low-stock-text,
@@ -1180,6 +1179,13 @@
   .main-product__delivery li {
     font-family: var(--font-text-alt, var(--font-body));
     font-size: var(--fs-body);
+  }
+
+  .main-product__short-desc {
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    font-weight: 400;
+    line-height: 1.6;
   }
 }
 

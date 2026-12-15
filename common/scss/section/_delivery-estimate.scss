@@ -44,6 +44,21 @@
   strong { color: $color-heading; }
 }
 
+// Product page: a notch smaller than the body text
+.tm-delivery--product {
+  gap: 8px;
+
+  .tm-delivery__row {
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+
+    svg { width: 20px; height: 18px; }
+  }
+
+  .tm-delivery__row--countdown { padding: 8px 12px; }
+}
+
 // Quick view, mini cart, cart page
 .tm-delivery--compact {
   gap: 6px;
