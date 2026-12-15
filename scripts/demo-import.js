@@ -410,12 +410,16 @@ if (step('discounts') && (content.discounts || []).length) {
       // get 1 gift at percent off. ("Buy" cannot be "all products": list them.)
       const found = gql('query($h: String!) { productByHandle(handle: $h) { id } }', { h: d.product }).productByHandle;
       if (!found) { console.warn(`  ! discount ${d.title}: product ${d.product} not found`); continue; }
+      // Up to 100 products can be listed; bigger stores use every collection instead
       const buyIds = gql('{ products(first: 250) { nodes { id } } }').products.nodes.map((n) => n.id).filter((id) => id !== found.id);
+      const buyItems = buyIds.length <= 100
+        ? { products: { productsToAdd: buyIds } }
+        : { collections: { add: gql('{ collections(first: 100) { nodes { id } } }').collections.nodes.map((n) => n.id) } };
       r = gql('mutation($d: DiscountAutomaticBxgyInput!) { discountAutomaticBxgyCreate(automaticBxgyDiscount: $d) { automaticDiscountNode { id } userErrors { field message } } }', {
         d: {
           title: d.title,
           startsAt: new Date().toISOString(),
-          customerBuys: { value: { amount: String(d.minSubtotal) }, items: { products: { productsToAdd: buyIds } } },
+          customerBuys: { value: { amount: String(d.minSubtotal) }, items: buyItems },
           customerGets: { value: { discountOnQuantity: { quantity: '1', effect: { percentage: d.percent / 100 } } }, items: { products: { productsToAdd: [found.id] } } },
           usesPerOrderLimit: '1',
           combinesWith,
@@ -429,7 +433,9 @@ if (step('discounts') && (content.discounts || []).length) {
           startsAt: new Date().toISOString(),
           minimumRequirement,
           customerGets: { value: { percentage: d.percent / 100 }, items },
-          ...(d.minSubtotal ? { combinesWith } : {}),
+          // the bundle (minQuantity) adds up with the free gift and free shipping, but not with
+          // another order discount (no 20% + 10%)
+          combinesWith: d.minSubtotal ? combinesWith : { orderDiscounts: false, productDiscounts: true, shippingDiscounts: true },
         },
       });
     }
