@@ -8,6 +8,10 @@
   - show_properties {Boolean} default true
 {%- endcomment -%}
 
+{%- if settings.rewards_enable and item.properties._reward != blank -%}
+  <p class="{{ class }} cart-line-meta__reward">{{ settings.rewards_gift_badge | default: 'Free gift' | escape }}</p>
+{%- endif -%}
+
 {%- if item.selling_plan_allocation -%}
   <p class="{{ class }} cart-line-meta__plan">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
 {%- endif -%}

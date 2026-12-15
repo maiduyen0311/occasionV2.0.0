@@ -2293,6 +2293,22 @@
       "title": "Buy 3 get 20% OFF",
       "minQuantity": 3,
       "percent": 20
+    },
+    {
+      "title": "Cart rewards: free shipping over $150",
+      "minSubtotal": 150,
+      "freeShipping": true
+    },
+    {
+      "title": "Cart rewards: 10% off over $300",
+      "minSubtotal": 300,
+      "percent": 10
+    },
+    {
+      "title": "Cart rewards: free gift over $500",
+      "minSubtotal": 500,
+      "percent": 100,
+      "product": "cropped-t-shirt-with-text"
     }
   ]
 }

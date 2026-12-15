@@ -55,7 +55,8 @@
         <div class="js-contents">
           {%- if cart != empty -%}
             {%- comment -%} Free shipping progress (inside .js-contents so it refreshes with qty changes) {%- endcomment -%}
-            {%- if section.settings.free_shipping_threshold > 0 -%}
+            {%- render 'cart-rewards', layout: 'cart' -%}
+            {%- if section.settings.free_shipping_threshold > 0 and settings.rewards_enable == false -%}
               {%- liquid
                 assign cents_threshold = section.settings.free_shipping_threshold | times: 100
                 if cart.total_price >= cents_threshold
@@ -102,7 +103,7 @@
                     assign unit_compare = item.original_price
                   endif
                 -%}
-                <li class="row align-items-center cart-item cart-page__item" id="CartItem-{{ line }}">
+                <li class="row align-items-center cart-item cart-page__item{% if item.properties._reward != blank %} is-reward{% endif %}" id="CartItem-{{ line }}">
                   {%- comment -%} Product {%- endcomment -%}
                   <div class="col-12 col-lg-5">
                     <div class="d-flex align-items-center cart-page__product">
@@ -162,7 +163,7 @@
                   </div>
 
                   {%- comment -%} Quantity {%- endcomment -%}
-                  <div class="col-4 col-lg-2">
+                  <div class="col-4 col-lg-2 cart-page__qty-col">
                     <span class="cart-page__label d-lg-none">{{ 'sections.cart.headings.quantity' | t }}</span>
                     <label class="visually-hidden" for="Quantity-{{ line }}">{{ 'products.product.quantity.label' | t }}</label>
                     <quantity-input class="quantity cart-quantity cart-page__qty">

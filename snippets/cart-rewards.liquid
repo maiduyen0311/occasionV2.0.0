@@ -1,0 +1,26 @@
+{%- comment -%}
+  Cart rewards bar — placeholder filled by common/js/modules/cart-rewards.js from /cart.js and the
+  tiers in Theme settings → Cart rewards (JSON printed by layout/theme.liquid). Renders nothing
+  when the feature is off or no tier is set.
+
+  Accepts:
+  - layout {String} 'drawer' (mini cart) | 'cart' (cart page) | 'product' (product page)
+
+  Usage:
+  {% render 'cart-rewards', layout: 'drawer' %}
+{%- endcomment -%}
+{%- if settings.rewards_enable -%}
+  {%- liquid
+    assign has_tier = false
+    for i in (1..3)
+      assign key_amount = 'rewards_tier_' | append: i | append: '_amount'
+      if settings[key_amount] > 0
+        assign has_tier = true
+      endif
+    endfor
+    assign layout = layout | default: 'cart'
+  -%}
+  {%- if has_tier -%}
+    <div class="tm-rewards tm-rewards--{{ layout }}" data-cart-rewards data-layout="{{ layout }}" hidden></div>
+  {%- endif -%}
+{%- endif -%}

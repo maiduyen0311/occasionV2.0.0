@@ -1621,5 +1621,181 @@
         "info": "Days before the last order day."
       }
     ]
+  },
+  {
+    "name": "Cart rewards",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "A progress bar with up to 3 rewards (e.g. free shipping at $50, 10% off at $100, a free gift at $150) in the mini cart, on the cart page and optionally on the product page. A Free gift reward adds the gift product to the cart on its own. The theme shows the rewards: create the matching discounts in Shopify admin → Discounts (free shipping and amount-off with a minimum purchase amount, and 100% off the gift product with the same minimum), or give the gift product a $0 price."
+      },
+      {
+        "type": "checkbox",
+        "id": "rewards_enable",
+        "label": "Show cart rewards",
+        "default": false,
+        "info": "Replaces the free shipping bar of the cart page."
+      },
+      {
+        "type": "checkbox",
+        "id": "rewards_show_product",
+        "label": "Show on the product page",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "rewards_heading",
+        "label": "Name for screen readers",
+        "default": "Cart rewards"
+      },
+      {
+        "type": "text",
+        "id": "rewards_progress_text",
+        "label": "Progress message",
+        "default": "Spend [amount] more to unlock [reward]",
+        "info": "[amount] = what is missing, [reward] = label of the next reward."
+      },
+      {
+        "type": "text",
+        "id": "rewards_done_text",
+        "label": "All rewards message",
+        "default": "You've unlocked every reward!"
+      },
+      {
+        "type": "text",
+        "id": "rewards_gift_badge",
+        "label": "Gift label in the cart",
+        "default": "Free gift"
+      },
+      {
+        "type": "header",
+        "content": "Reward 1"
+      },
+      {
+        "type": "number",
+        "id": "rewards_tier_1_amount",
+        "label": "Cart subtotal to reach",
+        "default": 50,
+        "info": "In your store currency, whole amount (e.g. 50 = $50). 0 turns this reward off."
+      },
+      {
+        "type": "select",
+        "id": "rewards_tier_1_type",
+        "label": "Reward",
+        "options": [
+          {
+            "value": "shipping",
+            "label": "Free shipping"
+          },
+          {
+            "value": "discount",
+            "label": "Discount"
+          },
+          {
+            "value": "gift",
+            "label": "Free gift"
+          }
+        ],
+        "default": "shipping"
+      },
+      {
+        "type": "text",
+        "id": "rewards_tier_1_label",
+        "label": "Label",
+        "default": "Free shipping"
+      },
+      {
+        "type": "product",
+        "id": "rewards_tier_1_gift",
+        "label": "Gift product",
+        "info": "Only for Free gift. Added to the cart automatically when the subtotal is reached, removed below it."
+      },
+      {
+        "type": "header",
+        "content": "Reward 2"
+      },
+      {
+        "type": "number",
+        "id": "rewards_tier_2_amount",
+        "label": "Cart subtotal to reach",
+        "default": 100,
+        "info": "In your store currency, whole amount (e.g. 50 = $50). 0 turns this reward off."
+      },
+      {
+        "type": "select",
+        "id": "rewards_tier_2_type",
+        "label": "Reward",
+        "options": [
+          {
+            "value": "shipping",
+            "label": "Free shipping"
+          },
+          {
+            "value": "discount",
+            "label": "Discount"
+          },
+          {
+            "value": "gift",
+            "label": "Free gift"
+          }
+        ],
+        "default": "discount"
+      },
+      {
+        "type": "text",
+        "id": "rewards_tier_2_label",
+        "label": "Label",
+        "default": "10% off"
+      },
+      {
+        "type": "product",
+        "id": "rewards_tier_2_gift",
+        "label": "Gift product",
+        "info": "Only for Free gift. Added to the cart automatically when the subtotal is reached, removed below it."
+      },
+      {
+        "type": "header",
+        "content": "Reward 3"
+      },
+      {
+        "type": "number",
+        "id": "rewards_tier_3_amount",
+        "label": "Cart subtotal to reach",
+        "default": 150,
+        "info": "In your store currency, whole amount (e.g. 50 = $50). 0 turns this reward off."
+      },
+      {
+        "type": "select",
+        "id": "rewards_tier_3_type",
+        "label": "Reward",
+        "options": [
+          {
+            "value": "shipping",
+            "label": "Free shipping"
+          },
+          {
+            "value": "discount",
+            "label": "Discount"
+          },
+          {
+            "value": "gift",
+            "label": "Free gift"
+          }
+        ],
+        "default": "gift"
+      },
+      {
+        "type": "text",
+        "id": "rewards_tier_3_label",
+        "label": "Label",
+        "default": "Free gift"
+      },
+      {
+        "type": "product",
+        "id": "rewards_tier_3_gift",
+        "label": "Gift product",
+        "info": "Only for Free gift. Added to the cart automatically when the subtotal is reached, removed below it."
+      }
+    ]
   }
 ]

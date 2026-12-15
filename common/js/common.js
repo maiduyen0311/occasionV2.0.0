@@ -29,6 +29,7 @@ import WishlistPage from './modules/wishlist-page.js';
 import ComparePage from './modules/compare-page.js';
 import ProductFbt from './modules/product-fbt.js';
 import DeliveryEstimate from './modules/delivery-estimate.js';
+import CartRewards from './modules/cart-rewards.js';
 import OcTabs from './modules/oc-tabs.js';
 import OcNotify from './modules/oc-notify.js';
 import MegaFit from './modules/mega-fit.js';
@@ -70,6 +71,7 @@ const initThemeScripts = () => {
   ComparePage.init();
   ProductFbt.init();
   DeliveryEstimate.init();
+  CartRewards.init();
   OcTabs.init();
   OcNotify.init();
 };

@@ -58,6 +58,7 @@
           {%- endif -%}
         </div>
       {%- else -%}
+        {% render 'cart-rewards', layout: 'drawer' %}
         <cart-drawer-items class="mini-cart__items">
           <form action="{{ routes.cart_url }}" id="CartDrawer-Form" class="cart__contents" method="post">
             <div id="CartDrawer-CartItems" class="drawer__contents js-contents">
@@ -70,7 +71,7 @@
                       assign unit_compare = item.original_price
                     endif
                   -%}
-                  <li id="CartDrawer-Item-{{ line }}" class="cart-item mini-cart__item">
+                  <li id="CartDrawer-Item-{{ line }}" class="cart-item mini-cart__item{% if item.properties._reward != blank %} is-reward{% endif %}">
                     <a href="{{ item.url }}" class="mini-cart__thumb" tabindex="-1" aria-hidden="true">
                       {%- if item.image -%}
                         <img src="{{ item.image | image_url: width: 180 }}" alt="" loading="lazy" width="90" height="{{ 90 | divided_by: item.image.aspect_ratio | ceil }}">

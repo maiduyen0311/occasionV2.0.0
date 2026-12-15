@@ -302,6 +302,10 @@
           {% render 'free-shipping-progress', container_class: 'is-compact main-product__free-shipping' %}
         {%- endif -%}
 
+        {%- if settings.rewards_show_product -%}
+          {% render 'cart-rewards', layout: 'product' %}
+        {%- endif -%}
+
         {%- if section.settings.show_live_viewers -%}
           {%- assign live_count = section.settings.live_viewers_count | default: 26 -%}
           <p class="main-product__live-viewers">

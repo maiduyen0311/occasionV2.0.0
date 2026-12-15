@@ -387,18 +387,39 @@ if (step('menus')) {
 //    Matched by title, so re-running never creates duplicates.
 // ---------------------------------------------------------------------------
 if (step('discounts') && (content.discounts || []).length) {
-  const existing = gql('{ automaticDiscountNodes(first: 50) { nodes { id automaticDiscount { ... on DiscountAutomaticBasic { title } } } } }')
+  const existing = gql('{ automaticDiscountNodes(first: 50) { nodes { id automaticDiscount { ... on DiscountAutomaticBasic { title } ... on DiscountAutomaticFreeShipping { title } } } } }')
     .automaticDiscountNodes.nodes.map((n) => n.automaticDiscount && n.automaticDiscount.title);
+  // Entries: { title, percent, minQuantity } (bundle) or, for the Cart rewards tiers,
+  // { title, minSubtotal, freeShipping: true } | { title, minSubtotal, percent } |
+  // { title, minSubtotal, percent: 100, product: "<gift handle>" }
+  const combinesWith = { orderDiscounts: true, productDiscounts: true, shippingDiscounts: true };
   for (const d of content.discounts) {
     if (existing.includes(d.title)) { console.log(`  · discount "${d.title}" exists`); continue; }
-    const r = gql('mutation($d: DiscountAutomaticBasicInput!) { discountAutomaticBasicCreate(automaticBasicDiscount: $d) { automaticDiscountNode { id } userErrors { field message } } }', {
-      d: {
-        title: d.title,
-        startsAt: new Date().toISOString(),
-        minimumRequirement: { quantity: { greaterThanOrEqualToQuantity: String(d.minQuantity) } },
-        customerGets: { value: { percentage: d.percent / 100 }, items: { all: true } },
-      },
-    });
+    const minimumRequirement = d.minSubtotal
+      ? { subtotal: { greaterThanOrEqualToSubtotal: String(d.minSubtotal) } }
+      : { quantity: { greaterThanOrEqualToQuantity: String(d.minQuantity) } };
+    let r;
+    if (d.freeShipping) {
+      r = gql('mutation($d: DiscountAutomaticFreeShippingInput!) { discountAutomaticFreeShippingCreate(freeShippingAutomaticDiscount: $d) { automaticDiscountNode { id } userErrors { field message } } }', {
+        d: { title: d.title, startsAt: new Date().toISOString(), minimumRequirement, destination: { all: true }, combinesWith },
+      });
+    } else {
+      let items = { all: true };
+      if (d.product) {
+        const found = gql('query($h: String!) { productByHandle(handle: $h) { id } }', { h: d.product }).productByHandle;
+        if (!found) { console.warn(`  ! discount ${d.title}: product ${d.product} not found`); continue; }
+        items = { products: { productsToAdd: [found.id] } };
+      }
+      r = gql('mutation($d: DiscountAutomaticBasicInput!) { discountAutomaticBasicCreate(automaticBasicDiscount: $d) { automaticDiscountNode { id } userErrors { field message } } }', {
+        d: {
+          title: d.title,
+          startsAt: new Date().toISOString(),
+          minimumRequirement,
+          customerGets: { value: { percentage: d.percent / 100 }, items },
+          ...(d.minSubtotal ? { combinesWith } : {}),
+        },
+      });
+    }
     if (userErrors(r, `discount ${d.title}`)) console.log(`  ✔ discount "${d.title}"`);
   }
   console.log('✔ discounts');

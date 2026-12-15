@@ -15,6 +15,9 @@ NEW      Frequently bought together: product of the page + up to 3 products (han
 NEW      Delivery estimate: automatic delivery dates, "Order within 2h 15m and get it by …"
          cutoff countdown, business days and holidays, holiday deadline message ("Order by …
          to get it in time for Christmas") on the product page, quick view, mini cart and cart
+NEW      Cart rewards: progress bar with up to 3 rewards (free shipping, discount, free gift) in
+         the mini cart, cart page and product page; the free gift is added to the cart
+         automatically when the subtotal is reached and removed below it
 IMPROVED Product information: Estimated delivery can be automatic or your own text
 ```
 

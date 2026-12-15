@@ -64,12 +64,17 @@ Update to version 2.1.0:
 - NEW: Delivery estimate: "Order within 2h 15m and get it by ..." with the merchant's cutoff time,
   business days, holidays and a holiday deadline message, on the product page, quick view, mini cart
   and cart page. Settings: Theme settings > Delivery estimate.
+- NEW: Cart rewards: a progress bar with up to 3 rewards (free shipping, discount, free gift) in the
+  mini cart, cart page and product page. A free gift is added to the cart automatically when the
+  subtotal is reached and removed below it; the merchant creates the matching automatic discounts.
+  Settings: Theme settings > Cart rewards.
 - Theme Preview: the Black Friday sale ended, the regular preview image is back.
 
 How to test:
 - Open any product on https://occasion-demo-2.myshopify.com/ : the delivery estimate is under the
   buy buttons and "Complete the look" (Frequently bought together) is below the product.
-- Add a product to the cart: the mini cart and the cart page show the delivery estimate too.
+- Add a product to the cart: the mini cart and the cart page show the delivery estimate and the
+  rewards bar; reach the last amount and the gift is added to the cart.
 
 The three theme zips (themes/ folder) pass Shopify Theme Check with 0 errors. The documentation and
 its changelog (documentation/help.html) are updated.
