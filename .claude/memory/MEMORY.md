@@ -6,3 +6,4 @@
 - [Deploy clone02 after each task](deploy-clone02-after-task.md) — pre-authorized: clone02 is the published theme on occasion-demo-2, import + deploy after each task
 - [ThemeForest release](themeforest-release.md) — 2.0 is an update of the existing item; kit in themeforest/, every asset mentions the 1.x → 2.0 upgrade
 - [iPhoenix URL convention](iphoenix-url-convention.md) — theme pages live under iphoenixthemes.com/themes/<name>/ (intro, documentation/, themeforest/)
+- [Dev preview gotchas](dev-preview-gotchas.md) — dev theme id, test Chrome flags, sticky upload errors, MSYS path conversion
