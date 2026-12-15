@@ -67,6 +67,9 @@
 
     {%- if search.performed and search.results_count == 0 and search.filters == empty -%}
       <p class="tm-search__empty" role="status">{{ 'templates.search.no_results' | t: terms: search.terms }}</p>
+      {%- if settings.search_smart_enable -%}
+        <div class="tm-search-panel tm-search-panel--page" data-search-panel data-search-static></div>
+      {%- endif -%}
     {%- endif -%}
   </header>
 

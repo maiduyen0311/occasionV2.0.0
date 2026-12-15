@@ -109,6 +109,9 @@
       </div>
       <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
     {%- endif -%}
+    {%- if settings.search_smart_enable -%}
+      <div class="tm-search-panel tm-search-panel--header" data-search-panel hidden></div>
+    {%- endif -%}
   </form>
   {%- if settings.predictive_search_enabled -%}
     </predictive-search>

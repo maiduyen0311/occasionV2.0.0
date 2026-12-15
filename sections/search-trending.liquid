@@ -1,0 +1,41 @@
+{%- comment -%}
+  Smart search — trending products (Theme settings → Smart search → Trending products).
+  Not placed in any template: common/js/modules/smart-search.js loads it with the Section
+  Rendering API (/?section_id=search-trending) the first time a suggestions panel opens.
+{%- endcomment -%}
+{%- liquid
+  assign trending = settings.search_trending_collection
+  assign trending_limit = settings.search_trending_limit | default: 4
+-%}
+<ul class="tm-search-products list-unstyled" role="list" data-search-trending-items>
+  {%- if trending != blank -%}
+    {%- for product in trending.products limit: trending_limit -%}
+      <li>
+        <a href="{{ product.url }}" class="tm-search-product">
+          <span class="tm-search-product__media">
+            {%- if product.featured_media -%}
+              {{ product.featured_media | image_url: width: 160 | image_tag: loading: 'lazy', width: 80, height: 80, alt: product.featured_media.alt }}
+            {%- else -%}
+              {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </span>
+          <span class="tm-search-product__info">
+            <span class="tm-search-product__title">{{ product.title | escape }}</span>
+            <span class="tm-search-product__price">
+              {{- product.price | money -}}
+              {%- if product.compare_at_price > product.price %} <s>{{ product.compare_at_price | money }}</s>{% endif -%}
+            </span>
+          </span>
+        </a>
+      </li>
+    {%- endfor -%}
+  {%- endif -%}
+</ul>
+
+{% schema %}
+{
+  "name": "Search trending",
+  "class": "tm-search-trending-section",
+  "settings": []
+}
+{% endschema %}

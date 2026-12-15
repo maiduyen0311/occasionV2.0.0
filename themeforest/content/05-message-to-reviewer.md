@@ -68,6 +68,10 @@ Update to version 2.1.0:
   mini cart, cart page and product page. A free gift is added to the cart automatically when the
   subtotal is reached and removed below it; the merchant creates the matching automatic discounts.
   Settings: Theme settings > Cart rewards.
+- NEW: Smart search: clicking into the search box opens recent searches, popular searches and
+  trending products; live results highlight the matching words and keep to the category picked in
+  the header; suggestions when nothing is found; animated placeholder; "/" jumps to the search box.
+  Settings: Theme settings > Smart search.
 - Theme Preview: the Black Friday sale ended, the regular preview image is back.
 
 How to test:
@@ -75,6 +79,8 @@ How to test:
   buy buttons and "Complete the look" (Frequently bought together) is below the product.
 - Add a product to the cart: the mini cart and the cart page show the delivery estimate and the
   rewards bar; reach the last amount and the gift is added to the cart.
+- Click into the header search box: recent / popular searches and trending products open; type a
+  word for highlighted results, or a nonsense word for the suggestions.
 
 The three theme zips (themes/ folder) pass Shopify Theme Check with 0 errors. The documentation and
 its changelog (documentation/help.html) are updated.

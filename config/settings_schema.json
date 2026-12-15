@@ -661,6 +661,127 @@
     ]
   },
   {
+    "name": "Smart search",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Adds a suggestions panel when the search box is focused (recent searches, popular searches, trending products), highlights the matching words in live results, keeps live results to the category picked in the header, and shows suggestions when nothing is found."
+      },
+      {
+        "type": "checkbox",
+        "id": "search_smart_enable",
+        "label": "Enable smart search",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Recent searches"
+      },
+      {
+        "type": "checkbox",
+        "id": "search_recent_enable",
+        "label": "Show recent searches",
+        "info": "Saved in the shopper's browser only.",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "search_recent_heading",
+        "label": "Heading",
+        "default": "Recent searches"
+      },
+      {
+        "type": "text",
+        "id": "search_clear_label",
+        "label": "Clear button",
+        "default": "Clear"
+      },
+      {
+        "type": "header",
+        "content": "Popular searches"
+      },
+      {
+        "type": "textarea",
+        "id": "search_popular_terms",
+        "label": "Search terms",
+        "info": "Comma separated, e.g. Bags, Shoes, Watch.",
+        "default": "Bags, Shoes, Watch, Dress, Sunglasses"
+      },
+      {
+        "type": "text",
+        "id": "search_popular_heading",
+        "label": "Heading",
+        "default": "Popular searches"
+      },
+      {
+        "type": "checkbox",
+        "id": "search_typing_placeholder",
+        "label": "Animate the search box placeholder with these terms",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "search_typing_prefix",
+        "label": "Placeholder text before the term",
+        "default": "Search for"
+      },
+      {
+        "type": "header",
+        "content": "Trending products"
+      },
+      {
+        "type": "collection",
+        "id": "search_trending_collection",
+        "label": "Collection"
+      },
+      {
+        "type": "range",
+        "id": "search_trending_limit",
+        "label": "Products",
+        "min": 2,
+        "max": 8,
+        "step": 1,
+        "default": 4
+      },
+      {
+        "type": "text",
+        "id": "search_trending_heading",
+        "label": "Heading",
+        "default": "Trending products"
+      },
+      {
+        "type": "header",
+        "content": "Live results"
+      },
+      {
+        "type": "text",
+        "id": "search_category_note",
+        "label": "Category note",
+        "info": "Shown above the products when a category is picked in the header. [category] is replaced by its name.",
+        "default": "Showing products in [category]"
+      },
+      {
+        "type": "text",
+        "id": "search_category_none",
+        "label": "No product in the category",
+        "default": "No products in [category] match your search."
+      },
+      {
+        "type": "text",
+        "id": "search_empty_hint",
+        "label": "Nothing found",
+        "info": "Shown above the suggestions when a search has no results.",
+        "default": "Try one of these instead"
+      },
+      {
+        "type": "checkbox",
+        "id": "search_shortcut",
+        "label": "Press / to jump to the search box",
+        "default": true
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.currency_format.name",
     "settings": [
       {

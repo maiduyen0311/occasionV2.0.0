@@ -244,6 +244,34 @@
       </script>
     {%- endif -%}
 
+    {%- if settings.search_smart_enable -%}
+      {%- comment -%}
+        Smart search (common/js/modules/smart-search.js): suggestions panel, highlighted matches,
+        category-scoped live results. Trending products come from sections/search-trending.liquid.
+      {%- endcomment -%}
+      <script type="application/json" id="TmSearchConfig">
+        {
+          "searchUrl": {{ routes.search_url | json }},
+          "trendingUrl": {% if settings.search_trending_collection != blank %}{{ routes.root_url | append: '?section_id=search-trending' | json }}{% else %}null{% endif %},
+          "recent": {{ settings.search_recent_enable | json }},
+          "popular": {{ settings.search_popular_terms | default: '' | newline_to_br | replace: '<br />', ',' | split: ',' | json }},
+          "typing": {{ settings.search_typing_placeholder | json }},
+          "shortcut": {{ settings.search_shortcut | json }},
+          "strings": {
+            "recent": {{ settings.search_recent_heading | json }},
+            "clear": {{ settings.search_clear_label | json }},
+            "popular": {{ settings.search_popular_heading | json }},
+            "trending": {{ settings.search_trending_heading | json }},
+            "typingPrefix": {{ settings.search_typing_prefix | json }},
+            "categoryNote": {{ settings.search_category_note | json }},
+            "categoryNone": {{ settings.search_category_none | json }},
+            "emptyHint": {{ settings.search_empty_hint | json }},
+            "remove": {{ 'sections.cart_page.remove' | t | json }}
+          }
+        }
+      </script>
+    {%- endif -%}
+
     {%- if settings.delivery_enable -%}
       {%- comment -%}
         Store rules for snippets/delivery-estimate.liquid → common/js/modules/delivery-estimate.js.

@@ -18,6 +18,9 @@ NEW      Delivery estimate: automatic delivery dates, "Order within 2h 15m and g
 NEW      Cart rewards: progress bar with up to 3 rewards (free shipping, discount, free gift) in
          the mini cart, cart page and product page; the free gift is added to the cart
          automatically when the subtotal is reached and removed below it
+NEW      Smart search: recent searches, popular searches and trending products when the
+         search box is focused; highlighted matches and category-scoped live results;
+         suggestions when nothing is found; animated placeholder; "/" shortcut
 IMPROVED Product information: Estimated delivery can be automatic or your own text
 ```
 

@@ -135,6 +135,7 @@
                   class="predictive-search__list-item"
                   role="option"
                   aria-selected="false"
+                  data-collections=",{{ product.collections | map: 'handle' | join: ',' }},"
                 >
                   <a
                     href="{{ product.url }}"
@@ -220,6 +221,13 @@
     {%- endif -%}
 
     {%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}
+
+    {%- if settings.search_smart_enable and first_column_results_size == 0 and predictive_search.resources.products.size == 0 -%}
+      {%- comment -%} Nothing found: smart-search.js fills it with popular searches + trending products {%- endcomment -%}
+      <div class="tm-search-panel tm-search-panel--empty" data-search-panel data-search-static>
+        <p class="tm-search-panel__notice">{{ 'templates.search.no_results' | t: terms: predictive_search.terms }}</p>
+      </div>
+    {%- endif -%}
 
     <div id="predictive-search-option-search-keywords" class="predictive-search__search-for-button">
       <button
