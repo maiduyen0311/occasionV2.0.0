@@ -42,7 +42,7 @@ if (!browser) throw new Error('Chrome or Edge not found: install one, or edit th
 function shot(page, file, width, height) {
   const [html, query = ''] = page.split('?');
   execFileSync(browser, [
-    '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
+    '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', '--disable-lcd-text',
     '--allow-file-access-from-files', `--window-size=${width},${height}`, '--virtual-time-budget=8000',
     `--screenshot=${file}`, 'file:///' + path.join(here, html).replace(/\\/g, '/') + (query ? '?' + query : ''),
   ], { stdio: 'ignore' });
@@ -100,13 +100,18 @@ const SCREENSHOTS = [
   ['f-compare.jpg', '18_compare.jpg'],
   ['f-fashion2-newsletter.jpg', '19_newsletter-popup.jpg'],
   ['m-occasion-home.jpg', '20_mobile.jpg'],
+  ['f-smart-search.jpg', '21_smart-search.jpg'],
+  ['f-rewards-cart.jpg', '22_cart-rewards.jpg'],
+  ['f-fbt.jpg', '23_bought-together.jpg'],
+  ['f-product-info.jpg', '24_product-rewards-urgency.jpg'],
+  ['f-delivery.jpg', '25_delivery-estimate.jpg'],
 ];
 
 // Description banners (banners.html?b=NN), heights from 03-description-images.md
 const BANNERS = [
   ['01', '01-hero.jpg', 900], ['02', '02-whats-new.jpg', 760], ['03', '03-store-designs.jpg', 440],
   ['04', '04-demo-occasion.jpg', 1400], ['05', '05-demo-fashion-1.jpg', 1400], ['06', '06-demo-fashion-2.jpg', 1400],
-  ['07', '07-built-in.jpg', 760], ['08', '08-features.jpg', 1500], ['09', '09-inner-pages.jpg', 1060], ['10', '10-mobile.jpg', 720],
+  ['07', '07-built-in.jpg', 760], ['08', '08-features.jpg', 1500], ['09', '09-inner-pages.jpg', 1060], ['10', '10-mobile.jpg', 720], ['11', '11-new-in-2-1.jpg', 1170],
 ];
 
 // --sale: only the sale versions (themeforest/sale.js), next to the regular upload folder

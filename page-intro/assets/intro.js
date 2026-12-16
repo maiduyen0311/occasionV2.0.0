@@ -1,4 +1,4 @@
-/* Occasion 2.0 — product intro page */
+/* Occasion 2.1 — product intro page */
 (function () {
   // ---- Sale settings (see themeforest/sale/README.md) -------------------------------------
   // ITEM_URL: the Occasion item on ThemeForest. AFFILIATE_URL: your Envato affiliate link to the
@@ -47,12 +47,12 @@
     a.target = '_blank';
     a.rel = 'noopener';
     a.addEventListener('click', function () {
-      var where = a.closest('.demo') ? 'demo-card' : a.closest('.hero') ? 'hero' : a.closest('.cta') ? 'cta' : a.closest('.sale-strip') ? 'sale-strip' : 'nav';
+      var where = a.closest('.demo') ? 'demo-panel' : a.closest('.hero') ? 'hero' : a.closest('.cta') ? 'cta' : a.closest('.sale-strip') ? 'sale-strip' : 'nav';
       track('buy_click', { location: where });
       if (window.fbq) window.fbq('track', 'InitiateCheckout');
     });
   });
-  document.querySelectorAll('.demo__actions a:not([data-buy]), .demo__shot').forEach(function (a) {
+  document.querySelectorAll('.demo__actions a:not([data-buy]), .demo__browser').forEach(function (a) {
     a.addEventListener('click', function () { track('demo_click', { demo: a.getAttribute('href') }); });
   });
 
@@ -67,6 +67,7 @@
   }
 
   // Phone menu
+  var nav = document.getElementById('nav');
   var toggle = document.querySelector('.nav__toggle');
   var menu = document.getElementById('site-nav');
   if (toggle && menu) {
@@ -78,11 +79,89 @@
     menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
   }
+  // Shadow under the menu once the page scrolls
+  if (nav) {
+    var stuck = function () { nav.classList.toggle('is-stuck', nav.getBoundingClientRect().top <= 0 && window.scrollY > 10); };
+    window.addEventListener('scroll', stuck, { passive: true });
+    stuck();
+  }
+
+  // Tabs: [data-tabs] holds buttons [data-tab="x"] and panels [data-panel="x"] (demos, phones)
+  document.querySelectorAll('[data-tabs]').forEach(function (box) {
+    var tabs = Array.prototype.slice.call(box.querySelectorAll('[data-tab]'));
+    var panels = box.querySelectorAll('[data-panel]');
+    function show(name, focus) {
+      tabs.forEach(function (t) {
+        var on = t.dataset.tab === name;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        if (on && focus) t.focus();
+      });
+      panels.forEach(function (p) { p.hidden = p.dataset.panel !== name; });
+      measure();
+    }
+    tabs.forEach(function (t, i) {
+      t.tabIndex = t.getAttribute('aria-selected') === 'true' ? 0 : -1;
+      t.addEventListener('click', function () {
+        show(t.dataset.tab);
+        if (box.classList.contains('demos')) track('demo_tab', { demo: t.dataset.tab });
+      });
+      t.addEventListener('keydown', function (e) {
+        var step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        show(tabs[(i + step + tabs.length) % tabs.length].dataset.tab, true);
+      });
+    });
+  });
+
+  // Screenshot switch (smart search: on focus / while typing)
+  document.querySelectorAll('[data-swap]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var tile = b.closest('.tile');
+      var img = tile && tile.querySelector('[data-swap-target]');
+      if (!img || b.getAttribute('aria-selected') === 'true') return;
+      tile.querySelectorAll('[data-swap]').forEach(function (o) { o.setAttribute('aria-selected', o === b); });
+      img.classList.add('is-swapping');
+      setTimeout(function () {
+        img.src = b.dataset.swap;
+        img.width = +b.dataset.w;
+        img.height = +b.dataset.h;
+        img.classList.remove('is-swapping');
+      }, 200);
+    });
+  });
+
+  // Inner pages filter
+  var filters = document.querySelectorAll('[data-filter]');
+  filters.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.dataset.filter;
+      filters.forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
+      document.querySelectorAll('.pages .page').forEach(function (p) {
+        var show = f === 'all' || p.dataset.demo === f;
+        p.classList.toggle('is-hidden', !show);
+        if (show) p.classList.add('is-in');
+      });
+    });
+  });
+
+  // How far a full-page screenshot scrolls inside its browser frame (--to, in px)
+  function measure() {
+    document.querySelectorAll('.browser__screen').forEach(function (s) {
+      var img = s.querySelector('img');
+      if (!img || !s.offsetHeight) return;
+      var h = s.offsetWidth * (img.getAttribute('height') / img.getAttribute('width'));
+      s.style.setProperty('--to', Math.min(0, s.offsetHeight - h) + 'px');
+    });
+  }
+  window.addEventListener('resize', measure);
+  measure();
 
   // Active menu item: the last section whose top has passed the sticky nav
   var links = Array.prototype.slice.call(document.querySelectorAll('.nav__menu a[href^="#"]'));
   var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
-  var navH = (document.getElementById('nav') || {}).offsetHeight || 0;
+  var navH = nav ? nav.offsetHeight : 0;
   function spy() {
     var line = navH + window.innerHeight * 0.3;
     var current = -1;

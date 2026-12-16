@@ -22,9 +22,9 @@ All images are drawn from HTML in `themeforest/preview/` and exported by
 
 | File | Size | Source | Content |
 |---|---|---|---|
-| Thumbnail | 80 × 80 PNG | `thumbnail.html` | Split “O” + “C” monogram from the wordmark, “OCCASION”, orange “2.0” corner |
-| Inline preview (`01_preview.jpg`) | 590 × 300 JPG | `inline-preview.html` | Wordmark, “2.0 UPDATE · Fully rebuilt · free for 1.x buyers”, “Multipurpose Shopify Theme OS 2.0”, 4 chips, the 3 homepages in tilted browser frames, “3 store designs” badge. No price |
-| Theme preview zip | JPG | `build.js` (SCREENSHOTS) | `01_preview.jpg` + 19 screenshots from `page-intro/images` (gallery order below) |
+| Thumbnail | 80 × 80 PNG | `thumbnail.html` | One SVG on whole pixels (sharp at 80 px): orange tile, cream card with a big split “O” (orange) + “C” (green) from the wordmark, “OCCASION” in white, dark “2.1” tag. `build.js` renders with `--disable-lcd-text` so small text has no colour fringes |
+| Inline preview (`01_preview.jpg`) | 590 × 300 JPG | `inline-preview.html` | Cream background like the intro hero: wordmark, “NEW 2.1 · Multipurpose · Shopify OS 2.0 · Free update”, “Shopify theme with sales tools built in”, 4 feature chips (smart search, cart rewards, bought together, delivery estimate), 3 designs · 20+ tools · 31 languages; right: Occasion homepage in a browser, smart search and delivery cards, a phone, “3 designs” badge. No price |
+| Theme preview zip | JPG | `build.js` (SCREENSHOTS) | `01_preview.jpg` + 24 screenshots from `page-intro/images` (gallery order below) |
 
 ## Description banners (1180 px wide, JPG 82, under 600 KB)
 
@@ -38,10 +38,11 @@ Upload to `https://iphoenixthemes.com/themes/occasion/themeforest/` with exactly
 | `04-demo-occasion.jpg` | 1400 | Occasion homepage in a browser frame |
 | `05-demo-fashion-1.jpg` | 1400 | Home Fashion #1 homepage |
 | `06-demo-fashion-2.jpg` | 1400 | Home Fashion #2 homepage |
-| `07-built-in.jpg` | 760 | 12 tiles: features that replace apps |
+| `07-built-in.jpg` | 760 | 16 tiles: features that replace apps (the 4 tools of 2.1 highlighted) |
 | `08-features.jpg` | 1500 | 6 cards: category mega menu, banner mega menu, quick view, list view, daily deals, newsletter popup |
 | `09-inner-pages.jpg` | 1060 | 12 inner pages |
 | `10-mobile.jpg` | 720 | 6 phones (2 per design) |
+| `11-new-in-2-1.jpg` | 1170 | “New in version 2.1”: 4 cards with screenshots (smart search, cart rewards, bought together, delivery estimate). Shown right after the hero |
 
 ## Theme preview gallery (order)
 
@@ -52,7 +53,9 @@ Upload to `https://iphoenixthemes.com/themes/occasion/themeforest/` with exactly
 04_occasion-product.jpg        11_fashion-2-home.jpg             18_compare.jpg
 05_occasion-mega-menu.jpg      12_fashion-2-collection.jpg       19_newsletter-popup.jpg
 06_occasion-daily-deals.jpg    13_fashion-2-product.jpg          20_mobile.jpg
-07_fashion-1-home.jpg          14_fashion-2-mega-menu.jpg
+07_fashion-1-home.jpg          14_fashion-2-mega-menu.jpg        21_smart-search.jpg
+22_cart-rewards.jpg            23_bought-together.jpg            24_product-rewards-urgency.jpg
+25_delivery-estimate.jpg
 ```
 
 ## New screenshots

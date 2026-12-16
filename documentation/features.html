@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sales features — Occasion theme package</title>
+  <meta name="description" content="Turn on and set up the sales features of Occasion: smart search, cart rewards, delivery estimate, bought together, bundles, quick view, wishlist, compare, popups and urgency.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+  <button class="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false">☰ Contents</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main>
+    <div class="content">
+      <header class="hero">
+        <h1>Step 3 · Sales features</h1>
+        <p>Each feature below works on all three store designs. For each one: what the shopper sees, how to turn it on, the settings, and what to check before launch.</p>
+      </header>
+
+      <div class="grid">
+        <div class="card"><h4><a href="#smart-search">Smart search</a> <span class="new-tag">2.1</span></h4><p>Recent, popular and trending in one panel</p></div>
+        <div class="card"><h4><a href="#rewards">Cart rewards</a> <span class="new-tag">2.1</span></h4><p>Free shipping, discount and free gift goals</p></div>
+        <div class="card"><h4><a href="#delivery">Delivery estimate</a> <span class="new-tag">2.1</span></h4><p>“Order within … get it by …”</p></div>
+        <div class="card"><h4><a href="#fbt">Bought together</a> <span class="new-tag">2.1</span></h4><p>Pairs for each product, one-click add</p></div>
+        <div class="card"><h4><a href="#bundle">Bundle discount</a></h4><p>“Buy 3 get 20% OFF”</p></div>
+        <div class="card"><h4><a href="#quick-view">Quick view &amp; cards</a></h4><p>Shop from the grid</p></div>
+        <div class="card"><h4><a href="#cart">Mini cart &amp; popups</a></h4><p>What happens after “Add to cart”</p></div>
+        <div class="card"><h4><a href="#wishlist">Wishlist</a> · <a href="#compare">Compare</a></h4><p>Saved in the browser, no app</p></div>
+        <div class="card"><h4><a href="#popups">Marketing popups</a></h4><p>Newsletter, sales, social proof, cookies</p></div>
+        <div class="card"><h4><a href="#urgency">Urgency &amp; trust</a></h4><p>Viewers, stock bar, trust strip</p></div>
+      </div>
+
+      <div class="note"><strong>Where the settings are.</strong> Most features live in <span class="path">Online Store → Themes → Customize → Theme settings</span> (the gear icon). Product page features are blocks of the <em>Product information</em> section (page picker → <strong>Products → Default product</strong>).</div>
+
+      <!-- ============================================================ -->
+      <section class="doc" id="smart-search">
+        <h2>Smart search <span class="new-tag">2.1</span></h2>
+        <p>When a shopper clicks into an empty search box, a panel opens with their <strong>recent searches</strong>, the <strong>popular searches</strong> you choose and <strong>trending products</strong>. While typing, the matching words are highlighted in the results, and when a category is picked in the header search only the products of that category are kept. When nothing is found, the dropdown and the search page suggest the popular searches and trending products instead of a dead end.</p>
+        <div class="figs-2">
+          <figure><img src="images/features/smart-search.jpg" alt="Search panel with recent searches, popular searches and trending products" loading="lazy"><figcaption>Empty search box: recent, popular, trending</figcaption></figure>
+          <figure><img src="images/features/smart-search-live.jpg" alt="Search results with highlighted matches" loading="lazy"><figcaption>While typing: highlighted matches</figcaption></figure>
+        </div>
+        <h3>Turn it on</h3>
+        <ol class="steps">
+          <li>Make sure suggestions are on: <span class="path">Theme settings → Search behavior → Enable search suggestions</span>.</li>
+          <li>Open <span class="path">Theme settings → Smart search</span> and tick <strong>Enable smart search</strong>.</li>
+          <li>Type your <strong>Search terms</strong> (comma separated, e.g. <code>Dress, Shoes, Bags</code>) and pick the <strong>Trending products</strong> collection.</li>
+          <li>Save, then click into the search box on the storefront to check the panel.</li>
+        </ol>
+        <h3>Settings</h3>
+        <table>
+          <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td>Recent searches</td><td>Shows the shopper’s last searches (kept in their own browser). They can remove one with × or all with <em>Clear</em>. Heading and button text are settings.</td></tr>
+            <tr><td>Popular searches</td><td>Your terms as clickable chips. <strong>Animate the search box placeholder</strong> types them one by one (“Search for “bags”…”); <em>Placeholder text before the term</em> sets the words in front.</td></tr>
+            <tr><td>Trending products</td><td>Collection and number of products (2–8) shown in the panel and when nothing is found.</td></tr>
+            <tr><td>Category note</td><td>Shown above the results when a category is picked in the header search. <code>[category]</code> is replaced by its name. <em>No product in the category</em> is the message when the search matches only other categories.</td></tr>
+            <tr><td>Nothing found</td><td>Text above the suggestions when a search has no result.</td></tr>
+            <tr><td>Press / to jump to the search box</td><td>Keyboard shortcut for desktop shoppers.</td></tr>
+          </tbody>
+        </table>
+        <div class="tip"><strong>Pick terms that return products.</strong> Search each popular term yourself once; a chip that leads to “no results” costs trust. Use a hand-picked or best-selling collection for trending products.</div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section class="doc" id="rewards">
+        <h2>Cart rewards <span class="new-tag">2.1</span></h2>
+        <p>A progress bar with up to three goals, for example <em>Free shipping</em> at $50, <em>10% off</em> at $100 and a <em>Free gift</em> at $150. It shows in the mini cart, above the items of the cart page and, if you want, on the product page. The free gift is added to the cart by itself when the goal is reached and removed when the cart drops below it.</p>
+        <figure><img src="images/features/rewards-cart.jpg" alt="Cart page with the rewards bar above the items" loading="lazy"><figcaption>Cart page: the first goal is reached, the next one is 10% off</figcaption></figure>
+        <figure><img src="images/features/rewards-product.jpg" alt="Rewards bar on the product page" loading="lazy"><figcaption>Product page (Show on the product page)</figcaption></figure>
+        <div class="warn"><strong>The theme shows the rewards; Shopify applies them.</strong> The bar does not change prices by itself. Create one <em>automatic discount</em> per reward with the same amount, otherwise the checkout will not match the bar: <a href="store-setup.html#rewards-discounts">Discounts for cart rewards</a> shows each one step by step.</div>
+        <h3>Turn it on</h3>
+        <ol class="steps">
+          <li>Create the gift product (or a variant) if you offer one. Tip: a product that is not sold on its own, hidden from your collections.</li>
+          <li>Open <span class="path">Theme settings → Cart rewards</span>, tick <strong>Show cart rewards</strong>.</li>
+          <li>For each reward set <strong>Cart subtotal to reach</strong> (whole amount in your store currency, e.g. <code>50</code>), the <strong>Reward</strong> type (free shipping, discount or gift) and the <strong>Label</strong>. For a gift, pick the <strong>Gift product</strong>. Leave a reward’s amount at 0 to hide it.</li>
+          <li>Create the matching automatic discounts in Shopify admin (<a href="store-setup.html#rewards-discounts">how</a>).</li>
+          <li>Test: add products until each goal is reached, then go to the checkout and check the shipping, the discount and the gift price.</li>
+        </ol>
+        <h3>Settings</h3>
+        <table>
+          <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td>Show on the product page</td><td>Adds the bar under the buy buttons (the cart total so far, plus what the shopper still needs).</td></tr>
+            <tr><td>Progress message</td><td><code>[amount]</code> and <code>[reward]</code> are replaced, e.g. “Spend $90.00 more to unlock 10% off”.</td></tr>
+            <tr><td>All rewards message</td><td>Shown when every goal is reached.</td></tr>
+            <tr><td>Gift label in the cart</td><td>Text shown on the gift line (it has no quantity box).</td></tr>
+          </tbody>
+        </table>
+        <p>Amounts are converted when shoppers browse in another currency. On the cart page the rewards bar replaces the older free-shipping bar of <a href="#urgency">Trust strip</a>.</p>
+      </section>
+
+      <!-- ============================================================ -->
+      <section class="doc" id="delivery">
+        <h2>Delivery estimate <span class="new-tag">2.1</span></h2>
+        <p>Estimated delivery dates and an “Order within 4h 36m and get it by Tue, Dec 22” countdown on the product page, in quick view, the mini cart and the cart page. Before a holiday it can also say “Order by Wed, Dec 16 to get it in time for Christmas”.</p>
+        <figure><img src="images/features/delivery.jpg" alt="Delivery estimate with a countdown, the delivery dates and a Christmas deadline" loading="lazy" width="433"><figcaption>Countdown, delivery window and holiday deadline</figcaption></figure>
+        <h3>Turn it on</h3>
+        <ol class="steps">
+          <li>Check your store time zone in <span class="path">Settings → General</span>: the cutoff hour uses it.</li>
+          <li>Open <span class="path">Theme settings → Delivery estimate</span> and tick <strong>Show estimated delivery</strong>.</li>
+          <li>Set the <strong>Daily order cutoff</strong>, <strong>Processing time</strong> and <strong>Shipping time</strong> (fastest and slowest, in business days).</li>
+          <li>Choose the <strong>Business days</strong> and list your <strong>Holidays</strong>: <code>12-25</code> repeats every year, <code>2027-02-17</code> is one date.</li>
+          <li>On the product page, the <em>Product information</em> section must have <strong>Estimated delivery</strong> set to <em>Automatic dates and countdown</em> (the default).</li>
+        </ol>
+        <h3>Settings</h3>
+        <table>
+          <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td>Date format</td><td>Short (Tue, Dec 22), long or numeric. Dates are written in the shopper’s language.</td></tr>
+            <tr><td>Show “Order within” countdown</td><td>The countdown to today’s cutoff; after the cutoff it counts to tomorrow’s.</td></tr>
+            <tr><td>Show in quick view / Show in mini cart and cart page</td><td>Where else the estimate appears. The cart uses the slowest product.</td></tr>
+            <tr><td>Holiday deadline</td><td><strong>Deliver by</strong> date (e.g. <code>2026-12-24</code>), a <strong>Message</strong> with <code>[date]</code> and how many days before to show it. The theme works out the last order day and hides the message once it has passed.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Different rules for some products:</strong> create the integer product metafields <code>custom.processing_days</code>, <code>custom.delivery_min_days</code> and <code>custom.delivery_max_days</code> (<a href="store-setup.html#metafields">Metafield definitions</a>) and fill them on those products. Sold-out products and products that don’t need shipping show nothing.</p>
+        <div class="tip"><strong>Promise less than you can do.</strong> Use your slowest carrier for <em>Shipping time — slowest</em>; an early parcel makes a happier customer than a late one.</div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section class="doc" id="fbt">
+        <h2>Frequently bought together <span class="new-tag">2.1</span></h2>
+        <p>A section under the product information with the product of the page plus 1–3 other products. Each has a checkbox and an option select, the total updates as items are ticked, and one button adds them all. Home Fashion #1 and #2 call it “Complete the look”.</p>
+        <figure><img src="images/features/fbt.jpg" alt="Complete the look with three products and an add button" loading="lazy"><figcaption>Home Fashion #2: “Complete the look”</figcaption></figure>
+        <h3>Turn it on</h3>
+        <ol class="steps">
+          <li>In the editor open <strong>Products → Default product</strong>. If <strong>Bought together</strong> is not in the template, click <strong>Add section</strong> under Product information and pick it.</li>
+          <li>Choose <strong>Automatic products</strong> and pick a few <strong>Fallback products</strong> (used when a product has nothing else to suggest).</li>
+          <li>Optional: hand-pick the pairs for a product (below).</li>
+        </ol>
+        <h3>Where the products come from</h3>
+        <ol>
+          <li><strong>Hand-picked, per product</strong>: create the product metafield <code>custom.frequently_bought_together</code> (type <em>Product</em>, <em>List of products</em>) in <span class="path">Settings → Custom data → Products</span>, then fill it on any product.</li>
+          <li><strong>Automatic</strong>: <em>complementary</em> products are the ones you choose in the free <strong>Search &amp; Discovery</strong> app (Recommendations → Complementary products); <em>related</em> products are Shopify’s automatic picks. Options: complementary then related, complementary only, related, or none.</li>
+          <li><strong>Fallback products</strong> of the section.</li>
+        </ol>
+        <p>Sold-out products are skipped, and the section hides itself when there is nothing to pair. <em>Products added to this one</em> sets how many (1–3).</p>
+        <div class="warn"><strong>Discount preview only shows a price.</strong> If you set <em>Discount preview</em> (e.g. 10% from 2 items), create the matching automatic discount in Shopify admin → Discounts, or leave it at 0.</div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section class="doc" id="bundle">
+        <h2>Bundle discount: buy more, save more</h2>
+        <p>A block of the product page (and of the <em>Deal of the week</em> section) with up to 6 products and a heading such as “Buy 3 get 20% OFF”. Shoppers tick items, choose size and colour, and add them all at once.</p>
+        <ol class="steps">
+          <li>Product information → <strong>Bundle (buy more, save more)</strong>: pick the products, the heading and the discount preview.</li>
+          <li>Create the matching automatic discount in Shopify admin: <a href="store-setup.html#discounts">Discounts for bundles</a>.</li>
+        </ol>
+      </section>
+
+      <!-- ============================================================ -->
+      <section class="doc" id="quick-view">
+        <h2>Product cards &amp; quick view</h2>
+        <p>Every product card can open a quick view with the gallery, options, quantity and add to cart, plus wishlist and compare buttons.</p>
+        <figure><img src="images/fashion2/f-fashion2-quickview.jpg" alt="Quick view with gallery, colour and size" loading="lazy"><figcaption>Quick view (Home Fashion #2)</figcaption></figure>
+        <p>Global options are in <span class="path">Theme settings → Occasion — Quick view</span>:</p>
+        <ul>
+          <li><strong>Enable quick view</strong> and the card button label.</li>
+          <li><strong>Show add-to-cart / quick view bar on hover</strong>, <strong>Show compare icon</strong>, star rating above the title.</li>
+          <li>What quick view shows: stock badge, rating, SKU, vendor, type, quantity, wishlist and the “View full details” link.</li>
+          <li><strong>Options to show</strong> (for example <code>Size, Color</code>), <strong>Option style</strong> (buttons or dropdown), <strong>Color option style</strong> (buttons, swatches, or swatches with labels) and unavailable values crossed out.</li>
+        </ul>
+        <p>Card layout (Classic or Minimal) is in <span class="path">Theme settings → Product cards</span>. Per-section card options (image ratio, second image on hover, rating, badges, swatches, wishlist heart) are in each product section. Colour swatches come from <a href="store-setup.html#products">variant colours</a>.</p>
+      </section>
+
+      <!-- ============================================================ -->
+      <section class="doc" id="cart">
+        <h2>Mini cart &amp; add-to-cart popups</h2>
+        <div class="figs-2">
+          <figure><img src="images/features/mini-cart.jpg" alt="Mini cart dropdown with the rewards bar" loading="lazy" width="364"><figcaption>Mini cart</figcaption></figure>
+          <figure><img src="images/occasion/f-cart-popup.jpg" alt="Added to cart popup" loading="lazy"><figcaption>Add-to-cart popup</figcaption></figure>
+        </div>
+        <table>
+          <thead><tr><th>Setting (Theme settings → Cart)</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td>Cart type</td><td><em>Drawer</em>: the cart icon opens the mini cart dropdown under the header (demos). <em>Page</em>: the icon goes to the cart page.</td></tr>
+            <tr><td>After adding to cart</td><td><em>Show a confirmation popup</em> (Occasion design, with <em>Continue shopping</em> and <em>View cart</em>) or <em>Open the mini cart</em>.</td></tr>
+            <tr><td>Wishlist popup</td><td>A confirmation popup when a product is added to the wishlist.</td></tr>
+            <tr><td>Accent line under popups</td><td>A coloured line under the popups and quick view (colour, thickness).</td></tr>
+            <tr><td>Mini cart heading, note, shipping estimate, coupon, gift wrap</td><td>What the mini cart and the cart page show under the items. Gift wrap uses a product you pick.</td></tr>
+          </tbody>
+        </table>
+        <p>The cart page (page picker → <strong>Cart</strong>) has the <em>Items</em> section (heading, free-shipping progress) and the <em>Subtotal</em> section (terms checkbox, order note, coupon field, shipping estimate, gift wrap). See <a href="pages.html#cart">Cart page</a>.</p>
+      </section>
+
+      <!-- ============================================================ -->
+      <section class="doc" id="wishlist">
+        <h2>Wishlist</h2>
+        <figure><img src="images/features/wishlist.jpg" alt="Wishlist page as a table with share, clear all and add all to cart" loading="lazy"><figcaption>Wishlist page, table view (Home Fashion #2)</figcaption></figure>
+        <ol class="steps">
+          <li>Create a page with handle <code>wishlist</code> and template <code>page.wishlist</code> (<a href="store-setup.html#pages">Pages</a>).</li>
+          <li>Open that page in the editor: default view (table or grid), labels, share button, empty state and benefits strip.</li>
+        </ol>
+        <p>Shoppers add products with the heart on cards, in quick view and on the product page; the header shows the count. The list is saved in the shopper’s browser, so it works without an account or app. <em>Share wishlist</em> creates a link that opens the same list on another device.</p>
+      </section>
+
+      <!-- ============================================================ -->
+      <section class="doc" id="compare">
+        <h2>Compare</h2>
+        <figure><img src="images/features/compare.jpg" alt="Compare page with products side by side" loading="lazy"><figcaption>Compare page</figcaption></figure>
+        <ol class="steps">
+          <li>Create a page with handle <code>compare</code> and template <code>page.compare</code>.</li>
+          <li>In the editor choose which rows to show (rating, brand, type, SKU, description), rename the row labels and edit the empty state.</li>
+        </ol>
+        <p>Shoppers add up to 8 products with the compare icon on cards, the “Add Compare” link on the product page or quick view. The header compare icon shows the count.</p>
+      </section>
+
+      <!-- ============================================================ -->
+      <section class="doc" id="popups">
+        <h2>Marketing popups &amp; cookie consent</h2>
+        <table>
+          <thead><tr><th>Feature</th><th>Where</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Newsletter popup</td><td>Footer group → Newsletter popup</td><td>4 layouts (one or two images), pages to show it on, delay and how many days to wait after it is closed. The form adds the email to your Shopify customers. See <a href="customize.html#footer">Footer</a>.</td></tr>
+            <tr><td>Sales popup</td><td>Footer group → Add section → Sales popup</td><td>“Miles in Paris recently bought …” with the product image, close and quick view. One block per sale (product, name, city, time). Position, delay, time visible, time between popups, phones on/off. Closing hides it for the visit.</td></tr>
+            <tr><td>Social proof popup</td><td>Theme settings → Social proof popup</td><td>Simpler text messages, one per line: <code>city|product|time ago</code>.</td></tr>
+            <tr><td>Cookie consent</td><td>Theme settings → Cookie consent</td><td>Accept all / Reject all / Customise with essential, analytics and marketing categories; it works with Shopify’s customer privacy API, so analytics and marketing apps wait for consent.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ============================================================ -->
+      <section class="doc" id="urgency">
+        <h2>Urgency &amp; trust</h2>
+        <figure><img src="images/features/urgency.jpg" alt="People viewing line and low stock bar" loading="lazy"><figcaption>Product page: viewers and low stock bar</figcaption></figure>
+        <ul>
+          <li><strong>Viewers and low stock</strong>: Product information → <em>Urgency</em> group: “people viewing” line, low-stock bar and its thresholds, and the sold-out “Notify me” form.</li>
+          <li><strong>Deal countdowns</strong>: in the <em>Daily deals</em>, <em>Flash deals</em> and <em>Deal of the week</em> sections (end date in the section settings).</li>
+          <li><strong>Trust strip</strong>: <span class="path">Theme settings → Trust strip</span>, the row above the footer with secure checkout, returns, shipping and a customer count. Its free-shipping bar (threshold in cents, <code>7500</code> = $75) is the older, single-goal version of <a href="#rewards">Cart rewards</a>; use one or the other.</li>
+        </ul>
+        <div class="warn"><strong>Be honest with shoppers.</strong> “People viewing” counts, social proof messages, customer counts and sample reviews are demo content. Replace them with real data or turn them off before launch; many countries regulate fake reviews and urgency claims.</div>
+      </section>
+
+      <nav class="pager" id="pager" aria-label="Previous and next page"></nav>
+      <footer class="doc-footer">
+        Occasion theme package · v2.1.0 · Questions? See <a href="help.html#support">Support</a>.
+      </footer>
+    </div>
+  </main>
+  <script src="assets/docs.js"></script>
+</body>
+</html>

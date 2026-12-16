@@ -135,7 +135,7 @@ source/                       # ← Project root (d:/DuyenNguyen/Shopify/Occasio
 | `npm run watch:css` | Chỉ watch SCSS |
 | `npm run webpack` | Chỉ watch JS |
 
-Thêm: `npm run check` (theme check), `npm run package` (theme zip), `npm run release` (gói ThemeForest trong `dist/`). Tài liệu cho người mua: `documentation/` (tiếng Anh, nhiều trang, xem §Demo theme) — cập nhật khi thêm tính năng. Style mới luôn viết trong SCSS partial rồi `@use` vào `styles.scss`; không thêm `{{ '*.css' | asset_url | stylesheet_tag }}` trong section/snippet.
+Thêm: `npm run check` (theme check), `npm run package` (theme zip), `npm run release` (gói ThemeForest trong `dist/`). Tài liệu cho người mua: `documentation/` (tiếng Anh, nhiều trang, xem §Demo theme) — cập nhật khi thêm tính năng: mỗi tính năng bán hàng 1 mục trong `documentation/features.html` (ảnh + các bước bật + bảng setting), mục lục sidebar ở `documentation/assets/docs.js`. Style mới luôn viết trong SCSS partial rồi `@use` vào `styles.scss`; không thêm `{{ '*.css' | asset_url | stylesheet_tag }}` trong section/snippet.
 
 ## Convention
 

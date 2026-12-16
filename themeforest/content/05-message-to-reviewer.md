@@ -72,7 +72,10 @@ Update to version 2.1.0:
   trending products; live results highlight the matching words and keep to the category picked in
   the header; suggestions when nothing is found; animated placeholder; "/" jumps to the search box.
   Settings: Theme settings > Smart search.
-- Theme Preview: the Black Friday sale ended, the regular preview image is back.
+- Documentation: new "Sales features" page (documentation/features.html) with a screenshot and
+  setup steps for every feature, including the discounts the cart rewards need.
+- Thumbnail and inline preview (590 x 300) redesigned for 2.1; the Black Friday preview is replaced.
+- Theme Preview: screenshots refreshed and 5 new ones show the 2.1 features (21 to 25).
 
 How to test:
 - Open any product on https://occasion-demo-2.myshopify.com/ : the delivery estimate is under the

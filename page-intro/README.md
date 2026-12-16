@@ -6,7 +6,7 @@ Static landing page for the ThemeForest item (iPhoenix Themes). No build step.
 page-intro/
 ├── index.html         # the page
 ├── assets/intro.css   # styles (brand colors in :root)
-├── assets/intro.js    # menu, tabs, reveal on scroll, buy links
+├── assets/intro.js    # settings (buy link, GA4, sale), menu, tabs, filter, reveal, buy links
 └── images/            # screenshots (JPEG, already resized)
 ```
 
@@ -20,14 +20,21 @@ page-intro/
   affiliate link and the Black Friday strip are settings at the top of `assets/intro.js` — see `themeforest/sale/`.
 - **Menu**: the item of the section on screen is highlighted (`.is-active`, scroll-spy in `intro.js`).
   No online documentation link: the documentation ships in the download (`documentation/index.html`, FAQ says so).
-- **Layout** (product landing page, not a copy of the storefront): sticky dark nav → dark hero with
-  the 3 homepages in browser frames → trust strip → “What’s new in Occasion 2.0” (1.x vs 2.0, new
-  features, upgrade note) → 3 demo cards (hover to scroll) → feature rows (image / text) → “Skip a
-  dozen apps” grid → inner pages grid → phones → under the hood → FAQ → CTA → footer.
-- **New store design**: add it to `DEMOS`-style blocks in `index.html`: a `.demo` card in `#demos`,
-  a page or two in `.pages`, and a full-page screenshot `images/demo-<slug>-full.jpg` (900 px wide).
+- **Layout** (2.1 redesign, light editorial): “New in 2.1” top bar → white sticky nav → cream hero (copy + stats on the
+  left; collage on the right: auto-scrolling homepage in a browser frame, floating smart search and delivery
+  shots, a phone) → orange feature ribbon (marquee) → “New in 2.1” bento (smart search with an On focus / While
+  typing switch, cart rewards, delivery estimate, bought together) → demos (tabs on the left, big preview that
+  scrolls on hover, info + buttons) → 4 feature stories (Find / Choose / Decide / Buy more) → dark “tools stores
+  usually add as apps” grid (2.1 items badged) → inner pages with a filter by design → phones with a design
+  switch → upgrade steps + under the hood → FAQ (2 columns) → orange CTA → footer.
+- **Interactions** (`intro.js`): `[data-tabs]` with `[data-tab]` buttons and `[data-panel]` panels (demos,
+  phones; arrow keys move between tabs); `[data-swap]` buttons change the tile image; `[data-filter]` filters
+  `.pages .page` by `data-demo`; each `.browser__screen` gets `--to` (how far its full-page screenshot scrolls).
+- **New store design**: in `index.html` add a `.demo-tab` button and a `.demo` panel in `#demos`, a phone panel in `#mobile`,
+  a filter button and pages (`data-demo`) in `#pages`, and a full-page screenshot `images/demo-<slug>-full.jpg` (900 px wide).
   Update the numbers (hero stats, FAQ) and `themeforest/` (banners, description) together.
 - **Screenshots**: taken from the live demos (occasion-demo.myshopify.com = Occasion, occasion-demo-1.myshopify.com = Home Fashion #1, occasion-demo-2.myshopify.com = Home Fashion #2; visit with ?country=US first so prices are in USD). Files: demo-<slug>-full, page-<slug>-*, m-<slug>-*, f-<slug>-* (slug occasion / fashion1 / fashion2).
+  2.1 shots: f-smart-search(-live), f-rewards-cart, f-delivery (2x), f-fbt, f-product-info, f-mini-cart.
   Full page 1440 px → 900 px, inner pages 1440×1100 → 1000×764, phones 390×844 → 520×1125.
 - **Style**: only the Occasion palette — Poppins, orange `#fb9455` (buttons, accents), green `#bbd8b2` /
   `#96cc66` (ticks), dark brown `#33302b` (nav, hero, dark sections), cream `#fffcfa` (light sections).

@@ -22,6 +22,15 @@ Ready-made replies for the item **Comments** tab. Adapt names and links, keep th
 **Do I need apps for wishlist, compare, quick view, mega menu or bundles?**
 > No, they are built into the theme and set up in the theme editor. Bundles use a Shopify automatic discount (explained in the documentation).
 
+**Do the cart rewards really give free shipping, a discount and a gift?**
+> Yes, together with Shopify automatic discounts: the theme shows the bar and adds the gift product, and you create one automatic discount per reward (free shipping, amount off order, Buy X get Y for the gift). The documentation walks you through each one, so the checkout matches the bar.
+
+**Does smart search need an app?**
+> No. It is built on Shopify's own search suggestions: recent searches, your popular terms and a trending collection are settings in Theme settings › Smart search.
+
+**Can the delivery estimate follow my shipping days and holidays?**
+> Yes. Set your order cutoff hour, processing and shipping days, business days and holidays; products can override the days with metafields. A holiday deadline message (“Order by … to get it in time for Christmas”) is included.
+
 **Will my store look exactly like the demo?**
 > Layouts and settings are inside each theme zip, and the documentation lists the collections, menus and image sizes of each demo. Demo photos are for preview only and are not included.
 

@@ -1,22 +1,39 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
-<!-- 80 × 80 ThemeForest thumbnail: the split "O" and the "C" of the Occasion wordmark
-     (snippets/logo-occasion.liquid) as a monogram, with a "2.0" corner. -->
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=block" rel="stylesheet">
+<!-- 80 × 80 ThemeForest thumbnail, drawn as one SVG on whole pixels so it stays sharp at 80 px:
+     orange tile, cream card with a big "O" + "C" monogram from the Occasion wordmark
+     (split O = two arcs with gaps top and bottom, open C), "OCCASION" and a "2.1" tag. -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=block" rel="stylesheet">
 <style>
   html, body { margin: 0; width: 80px; height: 80px; overflow: hidden; }
-  .t { position: relative; width: 80px; height: 80px; overflow: hidden; background: radial-gradient(90% 90% at 20% 10%, #4a453e 0%, #33302b 60%, #26231f 100%);
-       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; font-family: Poppins, Arial, sans-serif; }
-  .t::after { content: ""; position: absolute; right: -18px; bottom: -18px; width: 54px; height: 54px; border-radius: 50%; background: rgba(251,148,85,.25); }
-  .mono { position: relative; z-index: 1; width: 50px; height: auto; margin-top: 4px; }
-  .sub { position: relative; z-index: 1; color: #fff; font-size: 7px; font-weight: 600; letter-spacing: 1.6px; }
-  .v { position: absolute; z-index: 1; right: 4px; top: 4px; padding: 1px 4px; border-radius: 4px; background: #fb9455; color: #fff; font: 700 8px/1.3 Poppins, Arial, sans-serif; }
+  svg { display: block; -webkit-font-smoothing: antialiased; }
+  text { font-family: Poppins, Arial, sans-serif; font-weight: 700; }
 </style></head>
-<body><div class="t">
-  <svg class="mono" viewBox="-1 0 70 25" fill="none" stroke-width="3" aria-hidden="true">
-    <g stroke="#fb9455"><path d="M10 2.05A10.5 10.5 0 0 0 10 22.95"/><path d="M13 2.05A10.5 10.5 0 0 1 13 22.95"/></g>
-    <g stroke="#bbd8b2"><path d="M44.4 5.1A10.5 10.5 0 1 0 44.4 19.9"/><path d="M67.4 5.1A10.5 10.5 0 1 0 67.4 19.9"/></g>
-  </svg>
-  <div class="sub">OCCASION</div>
-  <b class="v">2.0</b>
-</div></body></html>
+<body>
+<svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-label="Occasion 2.1">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffa36b"/><stop offset="1" stop-color="#ef7330"/>
+    </linearGradient>
+  </defs>
+  <rect width="80" height="80" fill="url(#bg)"/>
+  <circle cx="74" cy="76" r="26" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="8"/>
+
+  <!-- card -->
+  <rect x="8" y="9" width="64" height="45" rx="11" fill="#33302b" fill-opacity=".18" transform="translate(0 2)"/>
+  <rect x="8" y="9" width="64" height="45" rx="11" fill="#fffcfa"/>
+
+  <!-- split O: r 11, circumference 69.12; two dashes with 3.4 gaps centred top and bottom -->
+  <circle cx="26.5" cy="31.5" r="11" fill="none" stroke="#f47b36" stroke-width="5"
+          stroke-dasharray="31.16 3.4" stroke-dashoffset="15.58" transform="rotate(0 26.5 31.5)"/>
+  <!-- C: 270° arc open to the right (dash 51.84, gap 17.28 centred on 0°) -->
+  <circle cx="53.5" cy="31.5" r="11" fill="none" stroke="#7cbf45" stroke-width="5" stroke-linecap="round"
+          stroke-dasharray="49.5 19.62" stroke-dashoffset="-9.81"/>
+
+  <text x="40" y="69.5" text-anchor="middle" font-size="10" letter-spacing="1.1" fill="#fff">OCCASION</text>
+
+  <!-- 2.1 tag -->
+  <rect x="55" y="3" width="22" height="13" rx="6.5" fill="#33302b"/>
+  <text x="66" y="12.6" text-anchor="middle" font-size="8.5" fill="#fff">2.1</text>
+</svg>
+</body></html>

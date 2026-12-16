@@ -22,6 +22,7 @@ NEW      Smart search: recent searches, popular searches and trending products w
          search box is focused; highlighted matches and category-scoped live results;
          suggestions when nothing is found; animated placeholder; "/" shortcut
 IMPROVED Product information: Estimated delivery can be automatic or your own text
+IMPROVED Documentation: new Sales features page with a screenshot and setup steps for every feature
 ```
 
 ## Version 2.0.0 — October 2026 (complete rebuild)

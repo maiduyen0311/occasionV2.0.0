@@ -247,6 +247,7 @@ section.doc.sub h3 { margin-top: 0; padding-top: 8px; }
 /* ---------- Content about one store design: that design's colors ---------- */
 [data-theme] .hero { background: var(--theme-hero); color: var(--theme-hero-text); }
 [data-theme] .hero h1 { color: var(--theme-hero-text); }
+.new-tag { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; vertical-align: middle; }
 [data-theme] .badge { background: var(--theme); border-color: transparent; color: var(--theme-on); }
 [data-theme] a:not(.btn):not(.demo__shot) { color: var(--theme-ink); }
 [data-theme] .hero a:not(.btn) { color: inherit; text-decoration: underline; }

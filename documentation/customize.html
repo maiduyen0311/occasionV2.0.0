@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Theme editor — Occasion theme package</title>
-  <meta name="description" content="Theme editor basics, theme settings, header, menus, footer, sections, popups, languages and currencies.">
+  <meta name="description" content="Theme editor basics, theme settings, header, menus, footer, sections, languages and currencies.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/docs.css">
 </head>
@@ -60,14 +60,14 @@
             <tr><td>Occasion — Typography</td><td>Heading and body fonts (Poppins in the demos), body text size, and the fonts used by banner titles and descriptions.</td></tr>
             <tr><td>Colors, Typography, Layout</td><td>Color schemes used by generic sections, base font sizes, page width (1440 px in the demo) and spacing between sections.</td></tr>
             <tr><td>Product cards, Badges</td><td>Card style and text alignment, badge position and badge colors.</td></tr>
-            <tr><td>Occasion — Quick view</td><td>Turns quick view and the card hover bar on or off, compare icon, which options to show and how colors look. See <a href="pages.html#quick-view">Quick view</a>.</td></tr>
-            <tr><td>Cart</td><td><strong>Cart type</strong>: <em>Drawer</em> opens the mini cart dropdown under the header icon (demo), <em>Page</em> goes to the cart page. Mini cart heading, note, shipping estimate, coupon and gift wrap product.</td></tr>
+            <tr><td>Occasion — Quick view</td><td>Turns quick view and the card hover bar on or off, compare icon, which options to show and how colors look. See <a href="features.html#quick-view">Quick view</a>.</td></tr>
+            <tr><td>Cart</td><td><strong>Cart type</strong> (mini cart dropdown or cart page), what happens after “Add to cart”, mini cart heading, note, shipping estimate, coupon and gift wrap product. See <a href="features.html#cart">Mini cart &amp; popups</a>.</td></tr>
             <tr><td>Social media</td><td>Profile URLs. Icons appear in the footer and on the password page.</td></tr>
             <tr><td>Search behavior</td><td>Search suggestions while typing, with vendor and price.</td></tr>
-            <tr id="smart-search"><td>Smart search</td><td>On top of the suggestions while typing. When a shopper clicks into an empty search box a panel opens with <strong>Recent searches</strong> (saved in their browser, removable one by one or with <em>Clear</em>), <strong>Popular searches</strong> (your comma-separated terms) and <strong>Trending products</strong> (pick a collection and how many products). While typing, the matching words are highlighted and, when a category is picked in the header search, only the products of that category are kept (with the <em>Category note</em> above them). When nothing is found, the dropdown and the search page suggest the popular searches and trending products. The popular terms can also <strong>animate the placeholder</strong> (“Search for “bags”…”, with your own text before the term), and shoppers can press <kbd>/</kbd> to jump to the search box. Every heading and message is a setting.</td></tr>
-            <tr><td>Cookie consent, Social proof popup, Trust strip</td><td>See <a href="#extras">Popups &amp; trust features</a>.</td></tr>
-            <tr id="rewards"><td>Cart rewards</td><td>A progress bar with up to 3 rewards, for example <em>Free shipping</em> at $50, <em>10% off</em> at $100 and a <em>Free gift</em> at $150, in the mini cart, above the items of the cart page (it replaces the cart page free shipping bar) and, with <strong>Show on the product page</strong>, under the buy buttons. Each reward has the <strong>cart subtotal to reach</strong> (whole amount in your store currency; converted when shoppers browse in another currency), a type and a label; the messages and the gift label in the cart are settings too. <strong>Free gift</strong>: pick the gift product; it is added to the cart once (no quantity box, label “Free gift”) when the subtotal of the other products reaches the amount, and removed when it drops below. <strong>The theme shows the rewards, Shopify applies them</strong>: in Shopify admin → Discounts create one <em>automatic</em> discount per reward with the same amount — <em>Free shipping</em> and <em>Amount off order</em> (e.g. 10%) with a <em>minimum purchase amount</em>, and <em>Buy X get Y</em> for the gift — and allow them to combine (step by step: <a href="store-setup.html#rewards-discounts">Discounts for cart rewards</a>). Tip: use a gift product (or variant) that is not sold on its own.</td></tr>
-            <tr id="delivery"><td>Delivery estimate</td><td>Estimated delivery dates and an “Order within 2h 15m and get it by Fri, Dec 19” countdown on the product page, quick view, mini cart and cart page. Set your <strong>daily order cutoff</strong> (store time zone, Settings → General), <strong>processing time</strong>, <strong>shipping time</strong> (fastest / slowest), <strong>business days</strong> and <strong>holidays</strong> (<code>12-25</code> repeats every year, <code>2027-02-17</code> is one date). Dates are counted in business days and written in the shopper’s language; sold-out products and products that don’t need shipping show nothing. <strong>Holiday deadline</strong>: enter a <em>Deliver by</em> date (e.g. <code>2026-12-24</code>) and a message with <code>[date]</code>; the theme works out the last order day and hides the message once it has passed. Per product, override the rules with the integer metafields <code>custom.processing_days</code>, <code>custom.delivery_min_days</code> and <code>custom.delivery_max_days</code> (the cart uses the slowest product).</td></tr>
+            <tr id="smart-search"><td>Smart search</td><td>Recent, popular and trending searches in a panel, highlighted matches, category results. See <a href="features.html#smart-search">Smart search</a>.</td></tr>
+            <tr><td>Cookie consent, Social proof popup, Trust strip</td><td>See <a href="features.html#popups">Marketing popups</a> and <a href="features.html#urgency">Urgency &amp; trust</a>.</td></tr>
+            <tr id="rewards"><td>Cart rewards</td><td>Free shipping, discount and free gift goals in the cart and on the product page. See <a href="features.html#rewards">Cart rewards</a>.</td></tr>
+            <tr id="delivery"><td>Delivery estimate</td><td>Delivery dates and an “Order within … get it by …” countdown. See <a href="features.html#delivery">Delivery estimate</a>.</td></tr>
           </tbody>
         </table>
         <h4>Accent colours and product cards</h4>
@@ -231,23 +231,6 @@
             <tr><td>Featured collection, Image banner, Rich text, Email signup, Custom Liquid, Apps</td><td>General-purpose sections.</td></tr>
           </tbody>
         </table>
-      </section>
-
-      <!-- ============================================================ -->
-      <section class="doc" id="extras">
-        <h2>Popups &amp; trust features</h2>
-        <table>
-          <thead><tr><th>Feature</th><th>Where</th><th>Notes</th></tr></thead>
-          <tbody>
-            <tr><td>Newsletter popup</td><td>Footer group → Newsletter popup</td><td>See <a href="#footer">Footer</a>.</td></tr>
-            <tr><td>Cookie consent banner</td><td>Theme settings → Cookie consent</td><td>Accept / reject / customise with essential, analytics and marketing categories.</td></tr>
-            <tr><td>Sales popup</td><td>Footer group → Add section → Sales popup</td><td>“Miles recently bought …” toast with product image, close and quick view. One block per sale (product, name, city, time). Closing hides it for the visit.</td></tr>
-            <tr><td>Social proof popup</td><td>Theme settings → Social proof popup</td><td>“Someone in Paris purchased…” messages. One per line: <code>city|product|time ago</code>.</td></tr>
-            <tr><td>Trust strip &amp; free shipping bar</td><td>Theme settings → Trust strip</td><td>SSL, returns and shipping promises, customer count, and the free-shipping threshold (in cents).</td></tr>
-          </tbody>
-        </table>
-
-        <div class="warn"><strong>Be honest with shoppers.</strong> Social proof messages, “people viewing” counts and sample reviews are demo content. Replace them with real data or turn them off before launch; many countries regulate fake reviews and urgency claims.</div>
       </section>
 
       <!-- ============================================================ -->

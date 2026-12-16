@@ -7,3 +7,4 @@
 - [ThemeForest release](themeforest-release.md) — 2.0 is an update of the existing item; kit in themeforest/, every asset mentions the 1.x → 2.0 upgrade
 - [iPhoenix URL convention](iphoenix-url-convention.md) — theme pages live under iphoenixthemes.com/themes/<name>/ (intro, documentation/, themeforest/)
 - [Dev preview gotchas](dev-preview-gotchas.md) — dev theme id, test Chrome flags, sticky upload errors, MSYS path conversion
+- [Intro + docs redesign 2.1](intro-docs-redesign-wip.md) — new intro, docs features.html, ThemeForest 2.1 assets; done + pushed 2026-12-16
